@@ -176,3 +176,29 @@ El **jingle de la serie** (8 notas de campanita) suena al inicio y en la tarjeta
 | 42.4 | ¡POP! Lumi se vuelve a encender y ve el charco. | LUMI: ¡Pip! (¡Hay estrellas en el piso!) |
 | 44.6 | | LEO: ¡Ja, ja! ¡Son reflejos, Lumi! |
 | 48–53.5 | Tarjeta final. | |
+
+---
+
+# PLAN DE TEMPORADA: 20 EPISODIOS
+La serie cierra en el episodio 20, el **27 de diciembre de 2026**. Las fechas y premisas de abajo son una guía: cada lote puede cambiar los detalles siempre que no repita chistes y que el arco se mantenga.
+
+| # | Fecha | Título tentativo | Premisa |
+|---|---|---|---|
+| 7 | 14 dic | El cumpleaños de Leo | Lumi quiere darle un regalo y termina siendo la «vela» del pastel; Leo no puede soplarla. |
+| 8 | 15 dic | Michi y la luna | Michi persigue el reflejo de la luna en un charco y en una cubeta; Lumi le ayuda a «atraparla». |
+| 9 | 16 dic | La primera nevada | Cae nieve por primera vez; Lumi derrite todos los copos que toca hasta que aprende a brillar suavecito; hacen un muñeco de nieve. |
+| 10 | 17 dic | La luciérnaga | Una luciérnaga cree que Lumi es una luciérnaga gigante; celos, y luego amistad. |
+| 11 | 18 dic | El papalote de noche | Leo y Lumi vuelan un papalote; Lumi se sube y se enreda en la antena. |
+| 12 | 19 dic | El cometa | Pasa un cometa (pariente de Lumi) y la reta a una carrera por el cielo. |
+| 13 | 20 dic | Lumi se resfría | Lumi estornuda chispas débiles y casi no brilla; Leo la cuida con una cobija y una canción. |
+| 14 | 21 dic | La carta al cielo | Leo escribe una carta para la familia de Lumi y la manda en un avión de papel que Lumi impulsa. |
+| 15 | 22 dic | El árbol de la azotea | Arman un arbolito con focos; Lumi quiere ser la estrella de la punta y no se queda quieta. |
+| 16 | 23 dic | Los vecinos cantan | Los vecinos (solo se oyen) cantan desde sus ventanas; Lumi brilla al ritmo y todo el edificio se ilumina. |
+| 17 | 24 dic | Nochebuena en la azotea | Intercambio de regalos: Leo le da a Lumi un frasco para guardar su luz; Lumi le da una chispa que nunca se apaga. |
+| 18 | 25 dic | El regalo de Michi | Michi trae su propio «regalo» (un calcetín, una hoja, un listón) y todos fingen que es lo mejor del mundo. |
+| 19 | 26 dic | Lumi está creciendo | Las puntas de Lumi crecen y brilla más que nunca: ya es una estrella grande. Preludio del final. |
+| 20 | 27 dic | Para siempre (final) | Lumi debe tomar su lugar en el cielo. Se despiden, ella forma la constelación de los dos amigos y desde entonces guiña cada noche. Tarjeta final: «Fin de la primera temporada». |
+
+Reglas del arco:
+- Los episodios 7 a 16 son aventuras sueltas. El 17 y el 18 son de las fiestas. El 19 y el 20 cierran la historia, con ternura y sin tristeza fuerte: termina con esperanza.
+- Elementos para recoger en el final: la constelación del episodio 3, el deseo secreto de Lumi del 4 («¿Qué pediste?» se revela en el 20: que Leo nunca tuviera miedo a la oscuridad) y el miedo de Leo a la oscuridad del 2.

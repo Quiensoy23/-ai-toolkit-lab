@@ -4,6 +4,11 @@ Una tarea programada despierta esta sesión cada 3 días. Cada vez se producen l
 
 La aprobación no se puede saltar: vidIQ solo publica borradores que la persona vio y aprobó. Nunca llames a `vidiq_social_post_publish` sin ese «sí» dado en la conversación después de mostrarle los borradores.
 
+## Fin de la serie: 20 episodios
+- La serie termina en el **episodio 20** (27 de diciembre de 2026). Sigue el «PLAN DE TEMPORADA» al final de `biblia.md`.
+- El lote del 19 y el 20 lleva **solo 2 episodios**. En el 20, `next` es «Fin de la primera temporada» y `ask` es «¡Gracias por acompañarnos! Mira al cielo esta noche.».
+- Si `estado.json` ya tiene el episodio 20, **no produzcas nada**. Desactiva la tarea programada con `update_trigger` (`trig_01LxFadz8TjpCLFHQybwhFiw`, `enabled: false`) y avísale al usuario que la temporada terminó. El siguiente proyecto será otra serie, inspirada en el espíritu de *El principito*: no adapta el libro, por derechos de autor y marca; ver la conversación.
+
 ## Antes de empezar
 1. El código vive en `quiensoy23/-ai-toolkit-lab`, rama `ccr-27df4ec4-tmts9n`, carpeta `leo-y-lumi/`. Si la máquina es nueva, clónala o haz `git pull` y trabaja en una copia, p. ej. `/home/user/canal` (`cp -r leo-y-lumi/* leo-y-lumi/.gitignore /home/user/canal/`).
 2. Lee `estado.json`. El siguiente número es el último `n` + 1. Las fechas son los 3 días que siguen a la última `fecha`.
