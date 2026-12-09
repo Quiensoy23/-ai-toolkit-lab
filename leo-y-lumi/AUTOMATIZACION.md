@@ -22,6 +22,7 @@ En el lote del 19 y el 20, después de crear los borradores, escribe `serie2/bib
   - qué hay que agregar al motor (planetas pequeños, el viaje entre ellos);
   - el guion del episodio 1.
 - No produzcas episodios de la serie nueva hasta que el usuario apruebe la biblia.
+- En ese mismo mensaje propón **3 nombres para el canal completo** que sirvan para las dos series (tema de cielo y estrellas) y un usuario limpio para cada uno, en lugar de @leoylumi-j5g. Explica que el cambio lo hace él en YouTube Studio → Personalización → Información básica, y que también puede dejar «Leo y Lumi».
 
 ## Antes de empezar
 1. El código vive en `quiensoy23/-ai-toolkit-lab`, rama `ccr-27df4ec4-tmts9n`, carpeta `leo-y-lumi/`. Si la máquina es nueva, clónala o haz `git pull` y trabaja en una copia, p. ej. `/home/user/canal` (`cp -r leo-y-lumi/* leo-y-lumi/.gitignore /home/user/canal/`).
