@@ -6,15 +6,72 @@
     "hora_publicacion": "18:00",
     "zona": "America/Mexico_City (UTC-06:00, sin horario de verano)",
     "categoryId": 1,
-    "tags": ["LeoYLumi", "dibujos animados", "caricaturas", "animación", "Shorts"]
+    "tags": [
+      "LeoYLumi",
+      "dibujos animados",
+      "caricaturas",
+      "animación",
+      "Shorts"
+    ]
   },
   "episodios": [
-    {"n": 1, "titulo": "¡Demasiado brillante!", "youtube_titulo": "¡Lumi estornudó y encendió toda la ciudad! | Leo y Lumi #1", "fecha": "2026-12-08", "postId": "0ca7c2d9-868d-4c8d-a5f2-68049c7625d7", "videoId": "_o5x5MZbjYU", "estado": "programado"},
-    {"n": 2, "titulo": "El apagón", "youtube_titulo": "Se fue la luz... y algo brilló en la oscuridad | Leo y Lumi #2", "fecha": "2026-12-09", "postId": "3cedb431-b3a5-48c4-a89c-5bf496cb914e", "videoId": "lXtJC5CY3FY", "estado": "programado"},
-    {"n": 3, "titulo": "Dibujos en el cielo", "youtube_titulo": "Una estrella dibuja en el cielo para su amigo | Leo y Lumi #3", "fecha": "2026-12-10", "postId": "ae0e8eee-5c28-40fd-96b9-c5f6c2d8fb01", "videoId": "NkQ0GzooxRU", "estado": "programado"},
-    {"n": 4, "titulo": "La sorpresa de Lumi", "youtube_titulo": "¡Una lluvia de estrellas solo para él! | Leo y Lumi #4", "fecha": "2026-12-11", "postId": "8743d74d-5eec-4734-bf6e-3edf3b134584", "videoId": null, "estado": "programado"},
-    {"n": 5, "titulo": "¡Hipo!", "youtube_titulo": "¡Lumi tiene hipo y cambia de color! | Leo y Lumi #5", "fecha": "2026-12-12", "postId": "e78a80b2-2f11-47e3-8559-2d20672c4523", "videoId": null, "estado": "programado"},
-    {"n": 6, "titulo": "Lluvia de noche", "youtube_titulo": "Lumi bajo la lluvia... ¡y un arcoíris de noche! | Leo y Lumi #6", "fecha": "2026-12-13", "postId": "5a53f73f-38ea-488b-9b62-0edc83eb2af9", "videoId": null, "estado": "programado"}
+    {
+      "n": 1,
+      "titulo": "¡Demasiado brillante!",
+      "youtube_titulo": "¡Lumi estornudó y encendió toda la ciudad! | Leo y Lumi #1",
+      "fecha": "2026-12-08",
+      "postId": "0ca7c2d9-868d-4c8d-a5f2-68049c7625d7",
+      "videoId": "_o5x5MZbjYU",
+      "estado": "publicado"
+    },
+    {
+      "n": 2,
+      "titulo": "El apagón",
+      "youtube_titulo": "Se fue la luz... y algo brilló en la oscuridad | Leo y Lumi #2",
+      "fecha": "2026-12-09",
+      "postId": "3cedb431-b3a5-48c4-a89c-5bf496cb914e",
+      "videoId": "lXtJC5CY3FY",
+      "estado": "programado"
+    },
+    {
+      "n": 3,
+      "titulo": "Dibujos en el cielo",
+      "youtube_titulo": "Una estrella dibuja en el cielo para su amigo | Leo y Lumi #3",
+      "fecha": "2026-12-10",
+      "postId": "ae0e8eee-5c28-40fd-96b9-c5f6c2d8fb01",
+      "videoId": "NkQ0GzooxRU",
+      "estado": "programado"
+    },
+    {
+      "n": 4,
+      "titulo": "La sorpresa de Lumi",
+      "youtube_titulo": "¡Una lluvia de estrellas solo para él! | Leo y Lumi #4",
+      "fecha": "2026-12-11",
+      "postId": "8743d74d-5eec-4734-bf6e-3edf3b134584",
+      "videoId": "j9WsWTLXyWk",
+      "estado": "programado"
+    },
+    {
+      "n": 5,
+      "titulo": "¡Hipo!",
+      "youtube_titulo": "¡Lumi tiene hipo y cambia de color! | Leo y Lumi #5",
+      "fecha": "2026-12-12",
+      "postId": "e78a80b2-2f11-47e3-8559-2d20672c4523",
+      "videoId": "NYnRyjz98yw",
+      "estado": "programado"
+    },
+    {
+      "n": 6,
+      "titulo": "Lluvia de noche",
+      "youtube_titulo": "Lumi bajo la lluvia... ¡y un arcoíris de noche! | Leo y Lumi #6",
+      "fecha": "2026-12-13",
+      "postId": "5a53f73f-38ea-488b-9b62-0edc83eb2af9",
+      "videoId": "k2H_mb5TRA8",
+      "estado": "programado"
+    }
   ],
-  "pagina_entrega": {"slug": "9c21f9cb-83ec-420f-84d8-41442922fc06", "url": "https://claude.ai/artifact/LHEhQksrZyRe11yaJZDDMF"}
+  "pagina_entrega": {
+    "slug": "9c21f9cb-83ec-420f-84d8-41442922fc06",
+    "url": "https://claude.ai/artifact/LHEhQksrZyRe11yaJZDDMF"
+  }
 }
