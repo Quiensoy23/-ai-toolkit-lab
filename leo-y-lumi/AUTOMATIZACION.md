@@ -9,6 +9,20 @@ La aprobación no se puede saltar: vidIQ solo publica borradores que la persona 
 - El lote del 19 y el 20 lleva **solo 2 episodios**. En el 20, `next` es «Fin de la primera temporada» y `ask` es «¡Gracias por acompañarnos! Mira al cielo esta noche.».
 - Si `estado.json` ya tiene el episodio 20, **no produzcas nada**. Desactiva la tarea programada con `update_trigger` (`trig_01LxFadz8TjpCLFHQybwhFiw`, `enabled: false`) y avísale al usuario que la temporada terminó. El siguiente proyecto será otra serie, inspirada en el espíritu de *El principito*: no adapta el libro, por derechos de autor y marca; ver la conversación.
 
+## Siguiente serie: biblia para el lote final (aprobado por el usuario)
+En el lote del 19 y el 20, después de crear los borradores, escribe `serie2/biblia.md` con la biblia de la serie nueva y preséntasela al usuario en el mismo mensaje.
+- **Inspirada en el espíritu de *El principito*, pero 100 % original.** Un pequeño viajero va de planeta en planeta; en cada uno hay un habitante peculiar y una lección sobre la amistad o «lo que de verdad importa».
+- **Prohibido:** el nombre «Principito»; el niño de pelo dorado con bufanda; la rosa, el zorro, el aviador, la serpiente, el baobab y el asteroide B 612; el rey, el vanidoso, el bebedor, el hombre de negocios, el farolero y el geógrafo; cualquier frase o ilustración del libro. Tiene derechos de autor en México y EE. UU. y su nombre es marca registrada.
+- **Conexión:** empieza en el cielo donde quedó Lumi al final del capítulo 20. Lumi puede aparecer como guía o en cameos.
+- **Incluye:**
+  - 3 propuestas de nombre;
+  - personajes con su diseño descrito;
+  - 10 planetas, cada uno con su habitante y su lección;
+  - el formato (Shorts de unos 55 s, mismo motor);
+  - qué hay que agregar al motor (planetas pequeños, el viaje entre ellos);
+  - el guion del episodio 1.
+- No produzcas episodios de la serie nueva hasta que el usuario apruebe la biblia.
+
 ## Antes de empezar
 1. El código vive en `quiensoy23/-ai-toolkit-lab`, rama `ccr-27df4ec4-tmts9n`, carpeta `leo-y-lumi/`. Si la máquina es nueva, clónala o haz `git pull` y trabaja en una copia, p. ej. `/home/user/canal` (`cp -r leo-y-lumi/* leo-y-lumi/.gitignore /home/user/canal/`).
 2. Lee `estado.json`. El siguiente número es el último `n` + 1. Las fechas son los 3 días que siguen a la última `fecha`.
