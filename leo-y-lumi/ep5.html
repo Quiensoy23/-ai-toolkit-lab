@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leo y Lumi · Ep. 5</title></head>
+<body><script src="engine.js"></script><script>
+// EPISODIO 5 — ¡Hipo!
+const LS=1.6,HOME=[690,GY-240];
+const PINK=[255,120,200],GREEN=[110,235,140],BLUE=[110,175,255],ORANGE=[255,150,70],CYAN=[90,235,235],PURPLE=[190,90,255];
+const HIC=[[.5,PINK],[3.8,GREEN],[6.4,BLUE],[13.5,ORANGE],[19.6,ORANGE],[22.8,CYAN],[25.6,PINK],[28.2,GREEN]];
+const LHIC=[42.6,45.0],CURE=33.8,SCARE=30.8;
+function tintAt(t){if(t>=10.6&&t<13.5)return[PURPLE,seg(t,10.6,13.2)];if(t>=CURE)return[null,0];let c=null;for(const[h,col]of HIC)if(t>=h)c=col;return[c,1]}
+const hicHop=(t,L)=>L.reduce((a,h)=>a+70*sin(PI*seg(t,h,h+.35)),0);
+function lumiPos(t){const bob=sin(t*2.1)*12;let p=[HOME[0],HOME[1]+bob];
+ if(t>=13.5&&t<15.4){const k=seg(t,13.5,15.4);p=[HOME[0]+260*sin(k*TAU*1.5)*(1-k)-40*sin(k*TAU*4)*(1-k),HOME[1]-360*sin(PI*k)+70*sin(k*TAU*3)*(1-k)]}
+ if(t>=25.6&&t<SCARE+.4){const k1=ease(seg(t,25.6,26.4)),k2=ease(seg(t,28.2,28.7));p=[lerp(HOME[0],770,k1)+45*k2,lerp(HOME[1],GY-320,k1)-80*k2+bob*(1-k2)*.5]}
+ if(t>=SCARE+.4&&t<33.2){const k=(seg(t,SCARE+.4,SCARE+1))**2;p=[815,lerp(GY-400,-500,k)]}
+ if(t>=33.2&&t<CURE){const k=seg(t,33.2,CURE)**2;p=[lerp(780,HOME[0],k),lerp(250,HOME[1],k)]}
+ p[1]-=hicHop(t,HIC.map(h=>h[0]))+30*sin(PI*seg(t,CURE,CURE+.4))+20*sin(PI*seg(t,CURE+.4,CURE+.65));return p}
+function leoX(t){if(t<17.6)return 400;if(t<18.8)return lerp(400,-140,seg(t,17.6,18.8));if(t<20.4)return -140;if(t<20.8)return lerp(-140,330,eOut(seg(t,20.4,20.8)));return 330}
+const PZ=[[0,'idle'],[1.8,'idle'],[7.2,'point'],[8.6,'idle'],[9.6,'pray'],[10.6,'idle'],[13.5,'startle'],[14.4,'idle'],[16.8,'point'],[17.6,'walk'],[20.4,'boo'],[21.6,'idle'],[23.6,'idle'],[26.4,'think'],[28.4,'idle'],[33.6,'startle'],[34.2,'idle'],[36.6,'jump'],[37.4,'idle'],[40.4,'cool'],[42.6,'startle'],[43.4,'idle'],[45.0,'startle'],[45.8,'scared']];
+const EX=[[0,'happy'],[.5,'surprised'],[1.8,'curious'],[3.8,'surprised'],[4.8,'worried'],[7.2,'determined'],[13.5,'shock'],[15.4,'worried'],[16.8,'determined'],[20.4,'joy'],[21.8,'neutral'],[22.8,'surprised'],[23.6,'sad'],[26.4,'curious'],[28.2,'surprised'],[30.8,'shock'],[33.2,'surprised'],[34.6,'curious'],[36.6,'joy'],[38.6,'happy'],[40.4,'laugh'],[42.6,'shock'],[43.6,'worried'],[45,'shock'],[45.6,'worried']];
+const LEX=[[0,'happy'],[.5,'surprised'],[1.3,'happy'],[3.8,'surprised'],[4.6,'worried'],[6.4,'surprised'],[7.2,'worried'],[9.8,'determined'],[10.8,'strain'],[13.5,'surprised'],[14.2,'dizzy'],[16.6,'worried'],[19.6,'surprised'],[20.4,'neutral'],[22.8,'surprised'],[23.6,'sad'],[25.6,'surprised'],[26.4,'sad'],[28.2,'surprised'],[28.9,'sad'],[29.6,'neutral'],[30.2,'surprised'],[CURE,'dizzy'],[34.8,'neutral'],[36.6,'happy'],[37.4,'laugh'],[38.6,'happy'],[42.6,'surprised'],[43.4,'laugh'],[46.4,'happy']];
+
+var EP_={num:5,title:'¡Hipo!',END:52,endAt:47.6,poster:30.9,next:'«Lluvia de noche»',
+ ask:'¡Nos vemos mañana en la azotea!',
+ lines:[[1.8,'LEO','¿Lumi? ¿Tienes hipo?'],[4.6,'LUMI','¡Pi-pip! (¡No se me quita!)',{d:1.8}],[7.2,'LEO','¡Tranquila! Yo sé cómo quitarlo.',{d:2.3}],[9.6,'LEO','¡Aguanta la respiración!',{d:1.4}],
+  [15.6,'LUMI','¿Pi-pip? (¿Qué pasó?)',{d:1.2}],[16.8,'LEO','Plan B: ¡un susto!'],[20.5,'LEO','¡BUUUU!',{sub:false,n:5}],[21.8,'LUMI','¿Pip?',{d:1}],
+  [23.6,'LEO','Ay... ni un poquito de miedo.',{d:2}],[26.4,'LEO','Mmm... ¿qué más funciona?',{d:2}],[SCARE,'MICHI','¡MIAU!',{sub:false}],[SCARE+.4,'LUMI','¡PIIIIIP!',{sub:false,n:8}],
+  [34.6,'LEO','¿Lumi...?',{d:1.6}],[36.6,'LEO','¡Se te quitó el hipo!'],[38.6,'LUMI','¡Pip-pip! (¡Gracias, Michi!)',{d:1.9}],[40.5,'LEO','¡Ja, ja! Michi es el mejor doct...',{d:2.1}],
+  [43.6,'LUMI','¡Pi-pi-pi! (¡Ahora tú!)',{d:1.5}],[45.6,'LEO','¡Ay, no! ¡Michi, ayúdame!',{d:2}]],
+ scene(t){
+  const [cx,cy,cz]=keys(t,[[0,560,1150,1.45],[16.8,560,1150,1.45],[17.6,500,1150,1.35],[23.6,500,1150,1.35],[25.4,600,1130,1.4],[28.4,700,1070,1.55],[29.6,840,1010,2.0],[SCARE+.4,840,1010,2.0],[SCARE+.7,600,1080,1.3],[33.6,600,1080,1.3],[34.4,560,1150,1.45]]);
+  const sh=shake(t,SCARE,.8,30);CAM={x:cx,y:cy,z:cz,sx:sh[0],sy:sh[1]};
+  drawSky(t,{stars:.4,moon:1});setCam(CAM);drawCity(t,()=>.3);drawRoof(t,{lights:1});
+  // Michi
+  const curl=t<28.4||(t>=39.6&&t<45.4),puff=1+.18*sin(PI*seg(t,SCARE,SCARE+.7));
+  drawCat(895,GY-330,{s:1.25*puff,face:-1,curl},t);catEyes(895,GY-330,{s:1.25*puff,face:-1,curl,lx:t<SCARE+1?-1.6:-.5,glowA:.7},t);
+  if(t>=39.6&&t<45.4){const p=toScreen(950,GY-380);screenSpace();x.font=`900 40px ${FONT}`;x.textAlign='center';for(let i=0;i<2;i++){const k=((t-39.6)*.4+i/2)%1;x.globalAlpha=sin(PI*k)*.8;x.fillStyle='#cfe8ff';x.fillText('z',p[0]+k*40,p[1]-k*90)}x.globalAlpha=1;setCam(CAM)}
+  // Leo
+  const lx=leoX(t),face=t>=17.6&&t<18.8?-1:1,lp=lumiPos(t);
+  let pose=poseTrack(t,PZ,t*(t>=17.6&&t<18.8?5:4),.22);pose.dy-=hicHop(t,LHIC)*.9;if(t>=20.4&&t<20.8)pose.dy-=50*sin(PI*seg(t,20.4,20.8));if(t>=36.6&&t<37.4)pose.dy-=60*sin(PI*seg(t,36.6,37.4));
+  const ldx=lp[0]-lx,ldy=lp[1]-(GY-270),ln=Math.hypot(ldx,ldy);let lk=[ldx/ln*face,ldy/ln];if(t>=31.2&&t<33.6)lk=[.4,-1];
+  drawLeo(lx,GY,pose,{s:LS,face,expr:pick(t,EX),look:lk,mouth:t>=10.6&&t<13.5?0:mouthOf('LEO',t),blush:t>=10.6&&t<13.5,tilt:t>=26.4&&t<28.2?.1:0},t);
+  // Lumi
+  const [tn,tk]=tintAt(t),inflate=t>=10.6&&t<13.5?seg(t,10.6,13.3)*.55:t>=13.5&&t<14?.55*(1-seg(t,13.5,14)):0;
+  const hs=HIC.reduce((a,[h])=>a+(t>=h&&t<h+.4?.25*(1-spring(seg(t,h,h+.4))):0),0);
+  const spin=t>=13.5&&t<15.4?(t-13.5)*14*(1-seg(t,13.5,15.4)):0;
+  const lpow=t>=13.5&&t<15.4?1.3:1,flip=t>=29.6&&t<SCARE+.4;
+  if(t>=SCARE+.4&&t<SCARE+1.1){const pts=[];for(let i=0;i<12;i++){const tt=t-i*.03;if(tt<SCARE+.4)break;pts.unshift(lumiPos(tt))}trail(pts,1.2,1)}
+  drawLumi(lp[0],lp[1],{s:1.5+inflate,pow:lpow,tint:tn,tintK:tk,expr:pick(t,LEX),look:flip?[1,-.1]:(t>=20.4&&t<24)?[-1,.1]:[(lx-lp[0])>0?1:-1,.15],mouth:mouthOf('LUMI',t),
+   rot:spin+(t>=28.2&&t<28.9?.3*sin(PI*seg(t,28.2,28.9)):0),sq:1+hs,sweat:t>=11.4&&t<13.5},t);
+  // chispas del hipo
+  x.save();x.globalCompositeOperation='lighter';for(const[h,col]of HIC){const k=seg(t,h,h+.6);if(k<=0||k>=1)continue;for(let i=0;i<7;i++){const a=i/7*TAU+h,r=50+k*90;glow(lp[0]+cos(a)*r,lp[1]+sin(a)*r,14,col,1-k)}}x.restore();
+  screenSpace();const sp=toScreen(lp[0],lp[1]);darkness(sp[0],sp[1],1200*CAM.z/1.45,.4);
+  // textos
+  HIC.forEach(([h],i)=>fxText('¡HIP!',sp[0]+(i%2?-70:70),sp[1]-115*CAM.z/1.45,t,h,.9,{size:i===3?120:84,col:'#fff',rot:i%2?.12:-.12}));
+  LHIC.forEach((h,i)=>{const hp=toScreen(lx+20,GY-400);fxText('¡HIP!',hp[0]+(i?60:-40),hp[1],t,h,.9,{size:84,col:'#9fe7ff',rot:i?.12:-.1})});
+  ['1...','2...','3...'].forEach((n,i)=>fxText(n,sp[0]+(i-1)*120,sp[1]-190,t,11+i*.8,.8,{size:80,col:'#fff'}));
+  fxText('¡PFFFFF!',540,330,t,13.5,1.5,{size:120,col:'#ffe14a'});
+  if(t>=20.4){const hp=toScreen(lx+60,GY-430);fxText('¡BUUUU!',hp[0]+60,hp[1],t,20.5,1.3,{size:120,col:'#ff8ad8'})}
+  fxText('¡BONK!',toScreen(840,GY-345)[0],toScreen(840,GY-345)[1],t,28.5,.8,{size:70,col:'#fff'});
+  fxText('¡MIAU!',700,600,t,SCARE,1.0,{size:170,col:'#ffd348',rot:-.1});
+  fxText('¡PIIIIIP!',540,240,t,SCARE+.45,1.1,{size:120,col:'#fff6c4',rot:.08});
+  if(t>=34.8&&t<36.4){fxText('...',sp[0],sp[1]-130,t,34.9,1.5,{size:90,col:'#fff',rot:0})}
+ },
+ score(K){const{add,chord,jingle,groove,pads}=K;
+  jingle(0,.05);add(0,9,(w,d)=>S.crickets(w,d),true);
+  HIC.forEach(([h],i)=>{add(h,.2,w=>S.hic(w,i===3?1.4:1));add(h+.02,.4,w=>S.twinkle(w,i*2))});
+  LHIC.forEach(h=>{add(h,.2,w=>S.hic(w,1.1));add(h+.05,.3,w=>S.thud(w))});
+  groove(1.2,9.6,118,[[60,64,67],[65,69,72],[62,65,69],[67,71,74]],{kick:.3,clap:.1,uke:.045});
+  add(9.8,.9,(w,d)=>S.inhale(w,d));add(10.6,2.9,(w,d)=>{[60,63,67].forEach(n=>I.trem(n,w,d,.018))},true);
+  for(let i=0;i<12;i++)add(10.8+i*.23,.05,w=>S.tick(w,i%2));add(10.8,2.6,(w,d)=>S.slideUp(w,2.5));
+  add(13.5,1.9,(w,d)=>S.whoosh(w,1.9,.4));add(13.5,1.8,(w,d)=>{osc('sawtooth',260,w,d,.06,bp(900,2,sfxBus),.01,.3,90)});add(15.3,.3,w=>S.thud(w));add(15.4,1.2,w=>S.down(w));
+  add(16.8,.2,w=>S.pop(w));for(let s=17.6;s<18.8;s+=.16)add(s,.1,w=>S.step(w));
+  add(18.8,1.6,(w,d)=>{for(let i=0;i<4;i++)osc('triangle',mf(55+(i%2)*3),w+i*.4,.2,.05,sfxBus,.005,.15)});
+  add(20.4,.5,(w,d)=>S.whoosh(w,.5,.35));add(20.55,1,w=>S.boom(w));add(20.6,1.2,w=>S.tada(w));
+  add(21.8,.5,w=>S.twinkle(w,-5));add(23.6,1.3,w=>S.down(w));
+  pads(23.6,2,[[57,60,64],[53,57,60]],.024);
+  // Michi se despierta: pasos de puntitas
+  [26.8,27.2,27.6,28.0,28.6,29.0,29.4].forEach((tt,i)=>add(tt,.3,w=>I.pluck(43+[0,3,7,3,0,5,7][i],w,.07)));
+  add(28.5,.3,w=>S.thud(w));add(28.6,.2,w=>S.click(w));
+  add(SCARE,.9,w=>S.meow(w,520,.3));add(SCARE,.6,w=>S.meow(w,780,.12));add(SCARE,1.6,w=>S.boom(w));
+  add(SCARE+.4,1.2,(w,d)=>S.scream(w,d));add(SCARE+.4,.9,(w,d)=>S.zip(w,.8));
+  add(33.0,.8,(w,d)=>S.whistle(w,d));add(CURE,.3,w=>S.thud(w));add(CURE,.6,w=>S.boing(w));
+  add(34,2.6,(w,d)=>S.crickets(w,d),true);
+  add(36.6,1.3,w=>S.tada(w));add(36.6,.6,w=>S.sparkle(w,.05));
+  groove(36.8,42.5,124,[[60,64,67],[65,69,72],[67,71,74],[60,64,67]],{kick:.36,clap:.12,uke:.05});add(38.6,.5,w=>S.heart(w));
+  add(39.8,3,(w,d)=>S.purr(w,d));
+  groove(43.4,47.4,112,[[57,60,64],[60,64,67]],{kick:.28,uke:.04,clap:.08});
+  jingle(47.8,.06);add(47.6,1.2,w=>S.tada(w));pads(47.6,2,[[48,55,60,64],[53,57,60,65],[55,59,62,67]],.028);
+ }};
+boot(EP_);
+</script></body></html>

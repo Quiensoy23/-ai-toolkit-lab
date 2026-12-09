@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leo y Lumi piloto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a children's cartoon series pitch, warm and playful but organised like a production desk
+   IDEA the rooftop at night where the show lives: the page is that sky, with the three episodes as glowing phone screens
+   PICTURE the three finished Shorts playing side by side, full height, as the first screen
+   COLOUR night navy ground, Lumi gold for what matters, Leo teal as support, star-white text
+   TYPE Baloo 2 (round cartoon lettering) + Nunito
+   LAYOUT laptop: title band, then three 9:16 players across; phone: title, two players then one, then sections stacked */
+:root{color-scheme:dark;--bg:#0d0b26;--sky:#15123a;--card:#1b1846;--line:#2e2a66;--ink:#f3f0ff;--soft:#b9b3e6;--gold:#ffc93a;--teal:#38c6d1;--coral:#ff7a6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:800;margin-bottom:14px}
+h3{font-size:21px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--teal)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:radial-gradient(120% 90% at 50% 0%,#2a2170 0%,#15123a 45%,var(--bg) 100%);position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.8}
+.head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:26px}
+.lede{color:var(--soft);font-size:18px;margin-top:10px}
+.lede b{color:var(--gold)}
+.figs{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:flex-end}
+.fg{text-align:right}.fg b{display:block;font:800 30px/1 "Baloo 2",sans-serif;color:var(--gold);white-space:nowrap}.fg span{font-size:14px;color:var(--soft)}
+.eps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px)}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:10px 10px 14px;box-shadow:0 0 50px rgba(255,201,58,.08)}
+.ep video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#000}
+.ep h3{margin:12px 6px 2px}.ep .meta{margin:0 6px;color:var(--soft);font-size:14px}
+.num{display:inline-block;background:var(--gold);color:#1a1030;font:800 14px/1 Nunito,sans-serif;padding:5px 9px;border-radius:999px;margin-right:6px;vertical-align:3px}
+.alert{background:#2a1430;border:1px solid #6b2f4f;border-radius:20px;padding:20px 22px}
+.alert h2{color:var(--coral)}
+.decide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.decide div{background:var(--sky);border-radius:16px;padding:16px}
+.decide h3{font-size:19px;margin-bottom:6px;color:var(--gold)}
+.decide p{font-size:15px;margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--soft);font-weight:800;font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.fld{margin-top:12px}
+.fld label{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--soft);margin-bottom:6px}
+.fld pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--sky);border-radius:12px;padding:12px;font:15px/1.5 Nunito,sans-serif;color:var(--ink)}
+button.cp{font:800 14px Nunito,sans-serif;background:var(--teal);color:#06262a;border:0;border-radius:999px;padding:0 14px;min-height:36px;min-width:44px;cursor:pointer}
+button.cp:hover{filter:brightness(1.1)}button.cp:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+summary{cursor:pointer;padding:16px 18px;font:800 19px "Baloo 2",sans-serif;list-style-position:inside}
+summary:focus-visible{outline:3px solid var(--gold);border-radius:18px}
+details .scroll{padding:0 8px 12px}
+td.t{white-space:nowrap;color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums}
+td.d{color:var(--ink)}td.d i{color:var(--soft);font-style:normal}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+.sky2{background:var(--sky)}
+.foot{color:var(--soft);font-size:14px}
+@media(max-width:860px){.sheet,.decide{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}.figs{justify-content:flex-start}.fg{text-align:left}}
+@media(max-width:600px){.eps{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:8px 6px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:800;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head><body>
+
+<section class="band hero">
+ <svg class="stars" id="stars" aria-hidden="true"></svg>
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>Leo y Lumi: 6 episodios listos</h1>
+    <p class="lede">Verticales 1080×1920 con música, voces y efectos. Todo está dibujado y sonado por código, sin recursos externos. Los episodios 1, 2 y 3 ya están programados en tu canal para el 8, 9 y 10 de diciembre a las 6 pm. <b>Los nuevos 4, 5 y 6 esperan tu aprobación</b> para el 11, 12 y 13.</p>
+   </div>
+   <div class="figs">
+    <div class="fg"><b>5:15</b><span>de animación</span></div>
+    <div class="fg"><b>≈2 min</b><span>de render por episodio</span></div>
+    <div class="fg"><b>-14 LUFS</b><span>volumen YouTube</span></div>
+   </div>
+  </div>
+  <div class="eps">
+   <article class="ep"><video controls playsinline preload="metadata" poster="ep1.jpg" src="ep1.mp4" aria-label="Episodio 1"></video><h3><span class="num">1</span>¡Demasiado brillante!</h3><p class="meta">50 s · un estornudo enciende la ciudad</p></article>
+   <article class="ep"><video controls playsinline preload="metadata" poster="ep2.jpg" src="ep2.mp4" aria-label="Episodio 2"></video><h3><span class="num">2</span>El apagón</h3><p class="meta">53 s · el miedo a la oscuridad</p></article>
+   <article class="ep"><video controls playsinline preload="metadata" poster="ep3.jpg" src="ep3.mp4" aria-label="Episodio 3"></video><h3><span class="num">3</span>Dibujos en el cielo</h3><p class="meta">54 s · constelaciones para dormir</p></article>
+   <article class="ep"><video controls playsinline preload="metadata" poster="ep4.jpg" src="ep4.mp4" aria-label="Episodio 4"></video><h3><span class="num">4</span>La sorpresa de Lumi</h3><p class="meta">52 s · una lluvia de estrellas para pedir deseos · <b>nuevo</b></p></article>
+   <article class="ep"><video controls playsinline preload="metadata" poster="ep5.jpg" src="ep5.mp4" aria-label="Episodio 5"></video><h3><span class="num">5</span>¡Hipo!</h3><p class="meta">52 s · cada hipo cambia a Lumi de color · <b>nuevo</b></p></article>
+   <article class="ep"><video controls playsinline preload="metadata" poster="ep6.jpg" src="ep6.mp4" aria-label="Episodio 6"></video><h3><span class="num">6</span>Lluvia de noche</h3><p class="meta">53,5 s · un paraguas y un arcoíris de noche · <b>nuevo</b></p></article>
+  </div>
+  <p class="foot" style="margin-top:14px">Aquí se ven en 720p para que la página cargue rápido. Las versiones para subir están en 1080×1920, a 30 fps y con audio AAC.</p>
+ </div>
+</section>
+
+<section class="band"><div class="wrap">
+ <div class="alert">
+  <h2>Estado de la publicación</h2>
+  <div class="decide">
+   <div><h3>1. Canal conectado</h3><p>«Leo y Lumi.» (@leoylumi-j5g) está conectado a vidIQ y listo para publicar.</p></div>
+   <div><h3>2. Episodios 1 a 3: programados</h3><p>Suben privados y YouTube los hace públicos a las 6 pm (hora de CDMX) el 8, 9 y 10 de diciembre. Revisa en YouTube Studio → Contenido que digan «Programado».</p></div>
+   <div><h3>3. Episodios 4 a 6: esperan tu sí</h3><p>Fechas propuestas: 11, 12 y 13 de diciembre a las 6 pm. Falta marcar el canal como «para niños» en YouTube Studio (Configuración → Canal → Configuración avanzada).</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sky2"><div class="wrap two">
+ <div>
+  <h2>Tiempos medidos</h2>
+  <p>Medidos en esta máquina: render en Chromium sin pantalla y codificación con ffmpeg. El audio se genera aparte en una sola pasada, más rápido que en tiempo real.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Episodio</th><th class="n">Duración</th><th class="n">Fotogramas</th><th class="n">Render</th><th class="n">Archivo final</th></tr></thead>
+   <tbody>
+    <tr><td data-l="Episodio">1 · ¡Demasiado brillante!</td><td class="n" data-l="Duración">50 s</td><td class="n" data-l="Fotogramas">1500</td><td class="n" data-l="Render">109 s</td><td class="n" data-l="Archivo final">53,5 MB</td></tr>
+    <tr><td data-l="Episodio">2 · El apagón</td><td class="n" data-l="Duración">53 s</td><td class="n" data-l="Fotogramas">1590</td><td class="n" data-l="Render">117 s</td><td class="n" data-l="Archivo final">28,9 MB</td></tr>
+    <tr><td data-l="Episodio">3 · Dibujos en el cielo</td><td class="n" data-l="Duración">54 s</td><td class="n" data-l="Fotogramas">1620</td><td class="n" data-l="Render">116 s</td><td class="n" data-l="Archivo final">30,7 MB</td></tr>
+    <tr><td data-l="Episodio">4 · La sorpresa de Lumi</td><td class="n" data-l="Duración">52 s</td><td class="n" data-l="Fotogramas">1560</td><td class="n" data-l="Render">117 s</td><td class="n" data-l="Archivo final">29,3 MB</td></tr>
+    <tr><td data-l="Episodio">5 · ¡Hipo!</td><td class="n" data-l="Duración">52 s</td><td class="n" data-l="Fotogramas">1560</td><td class="n" data-l="Render">100 s</td><td class="n" data-l="Archivo final">29,4 MB</td></tr>
+    <tr><td data-l="Episodio">6 · Lluvia de noche</td><td class="n" data-l="Duración">53,5 s</td><td class="n" data-l="Fotogramas">1605</td><td class="n" data-l="Render">112 s</td><td class="n" data-l="Archivo final">40,0 MB</td></tr>
+   </tbody></table></div>
+  <p class="foot" style="margin-top:10px">El acabado (volumen y versión web) suma unos 30 s por episodio; lo medí en el episodio 1, con 32 s. Toda la producción del piloto (biblia, motor, 3 episodios con revisión cuadro por cuadro y exportación) tomó unos 25 minutos de reloj en esta sesión.</p>
+ </div>
+ <div>
+  <h2>¿Alcanza para uno diario?</h2>
+  <ul>
+   <li><b>Sí, técnicamente.</b> Con el motor ya hecho, un episodio nuevo es un guion y una escena (unas 100 líneas), una revisión de fotogramas y unos 2,5 minutos de render.</li>
+   <li><b>El costo real es tu plan.</b> Cada episodio consume uso de tu suscripción de Claude. No sé cuánto aguanta tu plan al mes; conviene producir por semanas y ver.</li>
+   <li><b>La variedad es el riesgo.</b> YouTube no monetiza el contenido «repetitivo o producido en masa». Hay que ir sumando escenarios y personajes, y no reciclar los chistes.</li>
+   <li><b>Las voces son jerigonza.</b> Funciona y se entiende por los subtítulos, pero no son voces actuadas.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Ficha de publicación</h2>
+ <p>Para copiar y pegar. Los títulos tienen menos de 70 caracteres, para que no se corten en el móvil.</p>
+ <div class="sheet" id="sheet"></div>
+</div></section>
+
+<section class="band sky2"><div class="wrap">
+ <h2>Guiones</h2>
+ <p>La regla de la serie: gancho en el primer segundo, problema, intento gracioso, remate y tarjeta final con avance. Lumi solo dice «¡Pip!» y el subtítulo traduce entre paréntesis.</p>
+ <div id="scripts"></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>Personajes</h2>
+  <ul>
+   <li><b>Leo</b>, 9 años: curioso y valiente a medias, le da miedo la oscuridad. Pelo rojo, sudadera turquesa y bufanda amarilla.</li>
+   <li><b>Lumi</b>: una estrella fugaz bebé. Su brillo cambia con lo que siente. Cada noche baja a visitar a Leo.</li>
+   <li><b>Michi</b>: el gatito negro del tanque de agua. Apareció en el episodio 2; en el 5 le quita el hipo a Lumi con un susto.</li>
+   <li><b>Vecinos</b>: nunca se ven, solo sus globos de diálogo.</li>
+  </ul>
+ </div>
+ <div>
+  <h2>Siguientes pasos</h2>
+  <ul>
+   <li>Apruebas los episodios 4, 5 y 6 y los programo para el 11, 12 y 13 de diciembre.</li>
+   <li>Marcas el canal como «para niños» en YouTube Studio antes del 8 de diciembre a las 6 pm.</li>
+   <li>Con el plan gratis de vidIQ se pueden subir 3 videos al día, así que conviene producir de 3 en 3.</li>
+   <li>Después de la primera semana revisamos las vistas y ajustamos temas y duraciones.</li>
+  </ul>
+ </div>
+</div></section>
+
+<script>
+{
+const EPS=[
+ {n:1,title:'¡Lumi estornudó y encendió toda la ciudad! | Leo y Lumi #1',
+  desc:'Lumi es una estrellita que baja del cielo cada noche para visitar a su amigo Leo. Pero esta noche le pica la nariz... ¡y su estornudo despierta a todo el barrio! ¿Cómo la ayudará Leo?\n\nLeo y Lumi: un episodio nuevo cada día. Animación original para toda la familia.\n\n¡Nos vemos mañana en la azotea!',
+  tags:'#LeoYLumi #Shorts #DibujosAnimados #Caricaturas #AnimacionParaNiños'},
+ {n:2,title:'Se fue la luz... y algo brilló en la oscuridad | Leo y Lumi #2',
+  desc:'Un apagón deja a toda la ciudad a oscuras, y a Leo le da miedo. Lumi brilla con todas sus fuerzas para protegerlo... y descubren algo increíble en el cielo.\n\nLeo y Lumi: un episodio nuevo cada día. Animación original para toda la familia.\n\n¡Nos vemos mañana, bajo las estrellas!',
+  tags:'#LeoYLumi #Shorts #DibujosAnimados #Caricaturas #Estrellas'},
+ {n:3,title:'Una estrella dibuja en el cielo para su amigo | Leo y Lumi #3',
+  desc:'Leo no puede dormir, así que Lumi se pone su casco y sube a dibujar con las estrellas: un gato, un cohete... ¿y un dinosaurio? Al final dibuja lo más importante.\n\nLeo y Lumi: un episodio nuevo cada día. Animación original para toda la familia.\n\n¡Nos vemos mañana! Lumi tiene una sorpresa.',
+  tags:'#LeoYLumi #Shorts #Constelaciones #DibujosAnimados #CuentosParaDormir'},
+ {n:4,title:'¡Una lluvia de estrellas solo para él! | Leo y Lumi #4',
+  desc:'Lumi le tiene una sorpresa a Leo: ¡una lluvia de estrellas fugaces! Leo pide deseos sin parar... hasta que se marea. Y Lumi, ¿qué deseo pedirá?\n\nLeo y Lumi: un episodio nuevo cada día. Animación original para toda la familia.\n\n¡Nos vemos mañana en la azotea!',
+  tags:'#LeoYLumi #Shorts #EstrellasFugaces #DibujosAnimados #Caricaturas'},
+ {n:5,title:'¡Lumi tiene hipo y cambia de color! | Leo y Lumi #5',
+  desc:'¡HIP! Lumi tiene hipo y con cada uno cambia de color. Leo intenta de todo: aguantar la respiración, darle un susto... pero quien tiene la solución es Michi.\n\nLeo y Lumi: un episodio nuevo cada día. Animación original para toda la familia.\n\n¡Nos vemos mañana en la azotea!',
+  tags:'#LeoYLumi #Shorts #Hipo #DibujosAnimados #Caricaturas'},
+ {n:6,title:'Lumi bajo la lluvia... ¡y un arcoíris de noche! | Leo y Lumi #6',
+  desc:'Empieza a llover y el agua apaga a Lumi. Leo corre por un paraguas... y bajo la lluvia, Lumi hace algo mágico: ¡un arcoíris de noche!\n\nLeo y Lumi: un episodio nuevo cada día. Animación original para toda la familia.\n\n¡Nos vemos mañana en la azotea!',
+  tags:'#LeoYLumi #Shorts #Lluvia #Arcoiris #DibujosAnimados'}];
+const SC=[
+ ['¡Demasiado brillante!',[['0.0','Lumi cae del cielo como cometa y rebota en la azotea.',''],['1.6','','LEO: ¡Lumi! ¡Viniste!'],['4.0','Lumi salta de gusto.','LUMI: ¡Pip-pip!'],['6.0','A Lumi le pica la nariz.','LUMI: ¿A... aaa...?'],['7.3','Leo se preocupa.','LEO: Oh, no... ¿vas a estornudar?'],['9.6','¡ACHÍS! Destello enorme. Leo sale empujado, la ciudad enciende sus luces y ladra un perro.',''],['12.0','Globos desde las ventanas.','VECINOS: ¡¿Quién prendió el sol?! / ¡Son las 3 de la mañana!'],['14.6','Lumi suda: no puede bajar su brillo.','LUMI: ¡Pi-pip! (¡No puedo apagarme!)'],['16.5','Leo se tapa los ojos.','LEO: ¡Lumi, brillas demasiado!'],['18–20','Lumi aprieta los ojos, parpadea, vuelve a brillar y se pone triste.',''],['20.8','Leo tiene una idea y sale corriendo.','LEO: ¡Espera! ¡Tengo una idea!'],['23.4','Regresa con lentes de sol y unos chiquitos.',''],['24.8','','LEO: ¡Lentes de sol! Unos para ti.'],['26.6','Clic: el brillo baja y la ciudad se vuelve a dormir.',''],['29.0','','LUMI: ¡Pi-pip! (¡Me veo genial!)'],['31.0','Pose de cool.','LEO: ¡Somos los más cool del barrio!'],['34.2','Otra vez la comezón...','LUMI: ¿A... aaa...?'],['35.6','Leo entra en pánico.','LEO: ¡No, no, no, no!'],['37.4','Estornudo chiquitito con chispitas.',''],['38.6','Risa de alivio.','LEO: ¡Ja, ja! ¡Salud, Lumi!'],['40.8','Lumi guiña el ojo.','LUMI: ¡Pi-pi-pip! (¡Gracias!)'],['44–50','Tarjeta final. Mañana: «El apagón».','']]],
+ ['El apagón',[['0.4','Los focos parpadean, zzzt: la ciudad se apaga como una ola. Solo queda la luz de Lumi.',''],['2.6','','LEO: ¡Ay! ¿Qué pasó?'],['4.6','','LUMI: ¿Pip?'],['6.2','Leo tiembla.','LEO: Lumi... no me gusta la oscuridad.'],['9.3','Un «miau» misterioso: dos ojos brillan sobre el tanque.',''],['10.4','Leo da un brinco.','LEO: ¡¿Q-qué es eso?!'],['12.3','Lumi se infla y brilla con todas sus fuerzas.','LUMI: ¡Pip! (¡Yo te ilumino!)'],['14.6','La luz revela... un gatito.','MICHI: ¡Miau!'],['15.6','','LEO: Ah... era solo un gatito.'],['19.0','Lumi suda del esfuerzo.','LEO: Ya no tengo miedo, Lumi. Descansa.'],['23–26','La cámara sube: sin luces en la ciudad aparece la Vía Láctea.',''],['24.6','','LEO: ¡Wow! ¡Mira cuántas estrellas!'],['27.4','','LUMI: ¡Pi-pi-pip! (¡Ahí vive mi familia!)'],['30.0','Las estrellas parpadean en ola, como saludando.',''],['31.0','Leo saluda al cielo.','LEO: ¡Hola, familia de Lumi!'],['34–36','Michi baja del tanque y se acurruca junto a ellos.',''],['36.8','','LEO: La oscuridad no da miedo... si estamos juntos.'],['41.2','Vuelve la luz en ola.',''],['42.8','','LEO: ¡Volvió la luz!'],['44.6','','LEO: Aunque... me gustaban más las estrellas.'],['46.4','Leo apaga su guirnalda. Lumi guiña.','LUMI: ¡Pip!'],['47.8–53','Tarjeta final. Mañana: «Dibujos en el cielo».','']]],
+ ['Dibujos en el cielo',[['0.0','Leo, con gorro de dormir, bosteza enorme. Michi duerme en el tanque.',''],['2.2','','LEO: No puedo dormir...'],['4.2','Lumi piensa.','LUMI: ¿Pip?'],['5.8','¡Idea! Lumi se pone un casquito.','LUMI: ¡Pip-pip! (¡Mira esto!)'],['7.6','Despega como cohete y la cámara sube al cielo.',''],['9–12','Lumi une estrellas: un gato.',''],['12.4','','LEO: ¡Un gatito!'],['14.2','Leo señala.','LEO: ¡Ahora un cohete!'],['15–18','Constelación de cohete con fuego que parpadea.',''],['18.6','','LEO: ¡Genial!'],['20.0','','LEO: ¿Y un dinosaurio?'],['21–24','Lumi se enreda en un garabato y queda mareado.','LUMI: ¡Pi-pi-piiip! (¡Me mareé!)'],['25.6','','LEO: ¡Ja, ja! ¡Es un dino-espagueti!'],['29.0','Leo bosteza.','LEO: Una más... ¿nos dibujas a nosotros?'],['31–36','Constelación final: un niño y una estrella de la mano.','LUMI: ¡Pip!'],['37.0','La cámara baja.','LEO: Somos nosotros...'],['39.4','Leo junta las manos y pide un deseo.','LEO: Deseo... que seamos amigos para siempre.'],['42–44','Lumi baja. Leo se duerme: z z z.',''],['45.4','Lumi baja su luz y la constelación parpadea.','LUMI: pip... (Buenas noches, Leo)'],['48.4–54','Tarjeta final: «¡Nos vemos mañana!».','']]],["La sorpresa de Lumi", [["0.0", "Lumi llega como cometa, emocionada.", "LUMI: ¡Pip-pip! (¡Tengo una sorpresa!)"], ["3.5", "", "LEO: ¿Una sorpresa? ¿Para mí?"], ["5.6", "Leo cierra los ojos; Lumi despega al cielo: ¡FIUUU!", "LUMI: ¡Pip! (¡Cierra los ojos!)"], ["8.6–9.9", "", "LEO: ¿Ya? / LUMI: ¡Pip! (¡Ábrelos!)"], ["11.3", "La cámara sube: ¡lluvia de estrellas fugaces! Lumi la dirige como orquesta.", "LEO: ¡Wow! ¡Una lluvia de estrellas!"], ["14.5", "", "LEO: ¡Hay que pedir deseos!"], ["16–23", "Un deseo por cada estrella, cada vez más rápido.", "LEO: ¡Un helado gigante! / ¡Una bici con cohetes! / ¡Que no haya tarea! / ¡Un dinosaurio!"], ["23.6", "Leo se marea con estrellitas girando; Michi brinca para atraparlas.", "LEO: ¡Son demasiadas! ¡Ya no sé qué pedir!"], ["27.4", "Lumi baja riéndose.", "LUMI: ¡Pi-pi-pip! (¡Ja, ja!)"], ["29.6", "Se sientan juntos.", "LEO: Lumi... ¿y tú? ¿Qué deseas?"], ["31.8", "Cruza una estrella dorada, lenta. Lumi cierra los ojos y pide su deseo.", ""], ["35–37", "Lumi guiña: ¡Shhh!", "LEO: ¿Qué pediste? / LUMI: ¡Pip! (¡Es secreto!)"], ["39.2", "", "LEO: Pues yo ya pedí como cien deseos."], ["41.3", "Pasa una más; Leo pide por reflejo.", "LEO: ¡Y otra sorpresa mañana!"], ["43.6", "", "LUMI: ¡Pi-pip! (¡Trato hecho!)"], ["46.2–52", "Tarjeta final. Mañana: «¡Hipo!»", ""]]],["¡Hipo!", [["0.5", "¡HIP! Lumi brinca y se vuelve rosa. Cada hipo la cambia de color.", ""], ["1.8", "", "LEO: ¿Lumi? ¿Tienes hipo?"], ["3.8–6.4", "¡HIP! verde... ¡HIP! azul.", "LUMI: ¡Pi-pip! (¡No se me quita!)"], ["7.2", "", "LEO: ¡Tranquila! Yo sé cómo quitarlo."], ["9.6", "Plan A.", "LEO: ¡Aguanta la respiración!"], ["10.8–13.4", "Cuenta 1... 2... 3... Lumi se infla y se pone morada; Leo también aguanta.", ""], ["13.5", "¡HIP! ¡PFFFFF! Lumi sale volando como globo desinflado.", "LUMI: ¿Pi-pip? (¿Qué pasó?)"], ["16.8", "Leo se esconde.", "LEO: Plan B: ¡un susto!"], ["20.5", "Leo salta: ¡BUUUU! Lumi ni se inmuta. ¡HIP!", "LUMI: ¿Pip?"], ["23.6", "", "LEO: Ay... ni un poquito de miedo."], ["25.6–28.6", "Cada hipo empuja a Lumi hacia el tanque... ¡BONK! Michi despierta.", "LEO: Mmm... ¿qué más funciona?"], ["29.6", "Lumi se voltea: cara a cara con Michi. Silencio.", ""], ["30.8", "¡MIAU! Lumi sale disparada al cielo gritando ¡PIIIIIP!", ""], ["33.2", "Lumi cae y rebota junto a Leo.", "LEO: ¿Lumi...?"], ["36.6", "Silencio... no hay hipo.", "LEO: ¡Se te quitó el hipo!"], ["38.6", "", "LUMI: ¡Pip-pip! (¡Gracias, Michi!)"], ["40.5", "Michi se vuelve a dormir.", "LEO: ¡Ja, ja! Michi es el mejor doct..."], ["42.6", "¡HIP! Ahora Leo tiene hipo.", "LUMI: ¡Pi-pi-pi! (¡Ahora tú!)"], ["45.0", "¡HIP!", "LEO: ¡Ay, no! ¡Michi, ayúdame!"], ["47.6–52", "Tarjeta final. Mañana: «Lluvia de noche»", ""]]],["Lluvia de noche", [["0.0", "Nubes cubren el cielo. Lumi llega.", "LEO: ¡Hola, Lumi!"], ["2.8", "Relámpago y trueno.", ""], ["3.8", "Cae una gota sobre Lumi: ¡TSSS!, sale vapor.", "LUMI: ¡Pi-pip! (¡El agua me apaga!)"], ["6.4", "Empieza a llover; Lumi se va apagando, gris y temblando.", "LEO: ¡Oh, no! ¡Te estás apagando!"], ["9.4", "Leo sale corriendo.", "LEO: ¡Aguanta, Lumi! ¡Ya vuelvo!"], ["12.4", "Regresa con un paraguas enorme: ¡FUMP!", ""], ["14–15", "Lumi vuelve a brillar.", "LUMI: ¡Pi-pip! (¡Gracias, Leo!)"], ["16.8", "Michi, empapado, corre bajo el paraguas.", "LEO: ¡Ja! ¡Michi también!"], ["19.8", "Michi se sacude y moja a Lumi: ¡TSS-TSS!", "LUMI: ¡Pip! (¡Michi!) / MICHI: ¿Miau?"], ["24.0", "", "LEO: Oye, Lumi... ¡brilla fuerte!"], ["26.1", "Lumi brilla con todo y la luz en la lluvia forma un arcoíris.", "LUMI: ¡Piiip!"], ["28.8", "", "LEO: ¡Un arcoíris... de noche!"], ["31.2", "", "LUMI: ¡Pi-pip! (¡Lo hice yo!)"], ["33–35", "Deja de llover; vuelven las estrellas; quedan charcos.", "LEO: ¡Ya paró la lluvia!"], ["36.6", "Leo mira el charco con cara de travieso.", "LEO: Y ahora... ¡a saltar!"], ["38.8", "¡SPLASH! El agua salpica a Lumi: ¡TSSSSS!, se apaga toda.", "LEO: ¡Uy! ¡Perdón, Lumi!"], ["42.4", "¡POP! Lumi se vuelve a encender y ve el charco.", "LUMI: ¡Pip! (¡Hay estrellas en el piso!)"], ["44.6", "", "LEO: ¡Ja, ja! ¡Son reflejos, Lumi!"], ["48–53.5", "Tarjeta final.", ""]]]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fld=(id,lab,txt)=>`<div class="fld"><label for="${id}">${lab}<button class="cp" type="button" data-t="${id}">Copiar</button></label><pre id="${id}" tabindex="0">${esc(txt)}</pre></div>`;
+document.getElementById('sheet').innerHTML=EPS.map(e=>`<div class="card"><h3><span class="num">${e.n}</span>Episodio ${e.n}</h3>${fld('t'+e.n,'Título ('+e.title.length+' caracteres)',e.title)}${fld('d'+e.n,'Descripción',e.desc+'\n\n'+e.tags)}${fld('h'+e.n,'Hashtags',e.tags)}</div>`).join('');
+document.getElementById('scripts').innerHTML=SC.map((s,i)=>`<details${i?'':' open'}><summary>Guion ${i+1}: ${esc(s[0])}</summary><div class="scroll"><table class="stack"><thead><tr><th>Seg.</th><th>Acción</th><th>Diálogo</th></tr></thead><tbody>${s[1].map(r=>`<tr><td class="t" data-l="Seg.">${esc(r[0])}</td><td data-l="Acción">${esc(r[1])}</td><td class="d" data-l="Diálogo">${esc(r[2])}</td></tr>`).join('')}</tbody></table></div></details>`).join('');
+document.addEventListener('click',ev=>{const b=ev.target.closest('button.cp');if(!b)return;const el=document.getElementById(b.dataset.t);const done=()=>{b.textContent='¡Copiado!';setTimeout(()=>b.textContent='Copiar',1500)};
+ const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado';setTimeout(()=>b.textContent='Copiar',1800)};
+ try{navigator.clipboard.writeText(el.textContent).then(done,sel)}catch(e){sel()}});
+const sv=document.getElementById('stars');let s=7,r=()=>(s=s*16807%2147483647)/2147483647;
+sv.innerHTML=Array.from({length:140},()=>`<circle cx="${(r()*100).toFixed(2)}%" cy="${(r()*100).toFixed(2)}%" r="${(r()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.7+.15).toFixed(2)}"/>`).join('');
+document.querySelectorAll('.ep video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('.ep video').forEach(o=>{if(o!==v)o.pause()})));
+}
+</script>
+</body></html>

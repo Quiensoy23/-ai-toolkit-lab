@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leo y Lumi · Ep. 1</title></head>
+<body><script src="engine.js"></script><script>
+// EPISODIO 1 — ¡Demasiado brillante!
+const LX0=360,LY=GY,LS=1.6;
+const SNZ=9.62,SNZ2=37.4;
+function lumiPos(t){
+ if(t<1.1){const k=(t/1.1)**2;return[lerp(1150,730,k),lerp(150,GY-250,k)]}
+ let p=[730,GY-250+sin(t*2.1)*12];
+ if(t>=24.4){const k=ease(seg(t,24.4,25.6))*(1-ease(seg(t,28.4,29.6)));p=[lerp(730,625,k)-30*ease(seg(t,28.4,29.6))*0,lerp(p[1],GY-250,k)]}
+ p[1]-=60*sin(PI*seg(t,4,4.6))+40*sin(PI*seg(t,29,29.5))+30*sin(PI*seg(t,40.8,41.2));
+ if(t>SNZ&&t<20.5){p[0]+=sin(t*37)*4;p[1]+=cos(t*29)*4}
+ return p}
+const POW=[[0,1],[SNZ-.02,1],[SNZ+.05,2.4],[17.9,2.2],[18.5,1.15],[18.9,2.3],[19.3,1.3],[19.7,2.3],[27.3,2.3],[28.3,1.05],[SNZ2,1.05],[SNZ2+.08,1.5],[SNZ2+.7,1.05]];
+function leoX(t){if(t<SNZ)return LX0;let v=LX0-60*eOut(seg(t,SNZ,SNZ+.5));if(t>=21.8)v=lerp(v,-260,seg(t,21.8,22.6));if(t>=23.4)v=lerp(-260,LX0,eOut(seg(t,23.4,24.3)));return v}
+const PZ=[[0,'idle'],[1.3,'wave'],[3.6,'idle'],[SNZ,'blown'],[10.6,'startle'],[15.8,'shield'],[20.6,'point'],[21.8,'run'],[24.3,'idle'],[24.6,'give'],[27.4,'idle'],[30.8,'cool'],[33.8,'idle'],[35.4,'scared'],[38.2,'idle']];
+const EX=[[0,'happy'],[1.3,'joy'],[3.6,'happy'],[7.2,'worried'],[SNZ,'shock'],[15.8,'squint'],[20.6,'determined'],[24.3,'happy'],[30.8,'joy'],[33.8,'neutral'],[35.4,'shock'],[SNZ2,'surprised'],[38.3,'laugh'],[40.6,'happy']];
+const LEX=[[0,'surprised'],[1.2,'happy'],[5.6,'sneeze'],[SNZ,'surprised'],[11.5,'worried'],[17.9,'strain'],[20,'sad'],[22,'worried'],[24.5,'surprised'],[28.4,'happy'],[33.9,'sneeze'],[SNZ2,'surprised'],[38.3,'laugh'],[41.8,'wink'],[42.9,'happy']];
+const lit=(t,wx)=>{const on=seg(t,SNZ+.35+abs(wx-730)/1600,SNZ+.75+abs(wx-730)/1600),off=seg(t,28.3+hash(wx)*.4,31.5);return .3+.66*on*(1-off)};
+
+var EP_={num:1,title:'¡Demasiado brillante!',END:50,endAt:44,poster:10.4,next:'«El apagón»',
+ ask:'¡Nos vemos mañana en la azotea!',
+ lines:[[1.6,'LEO','¡Lumi! ¡Viniste!'],[4.0,'LUMI','¡Pip-pip!'],[6.0,'LUMI','¿A... aaa...?',{n:6}],[7.3,'LEO','Oh, no... ¿vas a estornudar?',{d:2.25}],
+  [12.0,'VEC','¡¿Quién prendió el sol?!',{sub:false}],[13.3,'VECA','¡Son las 3 de la mañana!',{sub:false}],
+  [14.6,'LUMI','¡Pi-pip! (¡No puedo apagarme!)',{d:1.8}],[16.5,'LEO','¡Lumi, brillas demasiado!'],[20.8,'LEO','¡Espera! ¡Tengo una idea!'],
+  [24.8,'LEO','¡Lentes de sol! Unos para ti.'],[29.0,'LUMI','¡Pi-pip! (¡Me veo genial!)'],[31.0,'LEO','¡Somos los más cool del barrio!'],
+  [34.2,'LUMI','¿A... aaa...?',{n:6}],[35.6,'LEO','¡No, no, no, no!',{d:1.75}],[38.6,'LEO','¡Ja, ja! ¡Salud, Lumi!'],[40.8,'LUMI','¡Pi-pi-pip! (¡Gracias!)',{d:2.6}]],
+ scene(t){
+  const [cx,cy,cz]=keys(t,[[0,560,1000,1.15],[1.3,540,1145,1.44],[5.6,540,1145,1.44],[9.5,640,1175,1.7],[SNZ,640,1175,1.7],[SNZ+.25,540,1125,1.34],[15,540,1145,1.44],[24.2,540,1145,1.44],[25.4,520,1165,1.66],[28.2,520,1165,1.66],[29.6,540,1145,1.44],[33.8,540,1145,1.44],[36.8,600,1175,1.66],[SNZ2+.1,600,1175,1.66],[38.6,540,1145,1.44]]);
+  const sh=shake(t,SNZ,.9,34),sh2=shake(t,SNZ2,.3,6);
+  CAM={x:cx,y:cy,z:cz,sx:sh[0]+sh2[0],sy:sh[1]+sh2[1]};
+  const P=keys(t,POW)[0],bright=clamp((P-1.1)/1.3,0,1)*(t<28.3?1:0);
+  drawSky(t,{stars:.35*(1-bright*.7),moon:1});setCam(CAM);drawCity(t,lit);drawRoof(t,{lights:1});
+  // Leo
+  const lx=leoX(t),runL=t>=21.8&&t<24.3,face=(t>=21.8&&t<22.7)?-1:1;
+  let pose=poseTrack(t,PZ,t*(runL?15:4));if(t>=38.3&&t<40.6)pose.dy-=abs(sin(t*9))*6;
+  const lp=lumiPos(t),ldx=lp[0]-lx,ldy=lp[1]-(LY-270),ln=Math.hypot(ldx,ldy);
+  const lk=t<1.2?[.5,-.8]:[ldx/ln*face,ldy/ln];
+  if(!(t>=22.6&&t<23.4))drawLeo(lx,LY,pose,{s:LS,face,expr:pick(t,EX),look:lk,mouth:mouthOf('LEO',t),wind:t>SNZ&&t<12?1:.25,shades:t>=23.4,holdShades:t>=23.4&&t<26.6,tilt:t>=38.3&&t<40.6?.08*sin(t*9):0},t);
+  // Lumi
+  if(t<1.1){const pts=[];for(let i=0;i<14;i++){const tt=t-i*.04;if(tt<0)break;pts.unshift(lumiPos(tt))}trail(pts,1.4,1)}
+  const sq=t>1.1&&t<1.8?1+.35*(1-spring(seg(t,1.1,1.8))):1;
+  const rot=keys(t,[[0,0],[5.6,0],[9.5,-.45],[SNZ+.05,.3],[SNZ+.8,0],[33.9,0],[SNZ2-.05,-.4],[SNZ2+.08,.2],[SNZ2+.6,0]])[0]+(t>=41.8&&t<42.9?.15:0);
+  if(P>1.3)rays(lp[0],lp[1],P-1.1,t,1.6);
+  drawLumi(lp[0],lp[1],{s:1.6,pow:P,glowMul:t>=27.3?.75:1,expr:pick(t,LEX),look:[(lx-lp[0])>0?1:-1,.2],mouth:mouthOf('LUMI',t),rot,sq,sweat:t>11.5&&t<20.5,shades:t>=27.3},t);
+  // lentes viajando
+  if(t>=26.6&&t<27.3){const hp=leoPts(lx,LY,pose,{s:LS,face}).hand,k=ease(seg(t,26.6,27.3));x.save();x.translate(lerp(hp[0]+10,lp[0],k),lerp(hp[1]-6,lp[1]+2,k)-50*sin(PI*k));x.rotate((1-k)*1.5);shades(0,0,.75);x.restore()}
+  // chispitas del estornudo chiquito
+  if(t>=SNZ2&&t<SNZ2+1){const k=seg(t,SNZ2,SNZ2+1);x.save();x.globalCompositeOperation='lighter';for(let i=0;i<8;i++){const a=i/8*TAU+.3;glow(lp[0]+cos(a)*(30+k*110),lp[1]+sin(a)*(30+k*110),16,[255,240,170],1-k)}x.restore()}
+  // luz
+  screenSpace();const sp=toScreen(lp[0],lp[1]);darkness(sp[0],sp[1],1150,.5*(1-bright));
+  flash(keys(t,[[0,0],[SNZ,0],[SNZ+.05,.95],[SNZ+1.1,.14],[27.3,.14],[28.3,0]])[0]);
+  // globos de vecinos
+  bubble(300,560,215,760,'¡¿Quién prendió el sol?!',seg(t,12,12.2)*(1-seg(t,14.6,14.8)),{size:44,w:420});
+  bubble(770,410,880,640,'¡Son las 3 de la mañana!',seg(t,13.3,13.5)*(1-seg(t,15.8,16)),{size:44,w:420});
+  // onomatopeyas
+  fxText('¡ACHÍS!',540,620,t,SNZ,1.6,{size:190});
+  fxText('¡GUAU! ¡GUAU!',300,880,t,11.2,1.3,{size:70,col:'#fff',rot:.06});
+  fxText('¡CLIC!',sp[0],sp[1]-150,t,27.3,.8,{size:64,col:'#9fe7ff'});
+  fxText('achís',sp[0]+40,sp[1]-170,t,SNZ2,1.2,{size:66,col:'#fff6c4',rot:.12});
+  if(t>=20.6&&t<21.6){const hp=toScreen(lx+40,LY-420);fxText('!',hp[0],hp[1],t,20.6,1,{size:150,col:'#ffe14a',rot:0})}
+ },
+ score(K){const{add,chord,jingle,groove,pads}=K;
+  jingle(0,.05);add(0,1.1,(w,d)=>S.whistle(w,d));add(1.1,.3,w=>S.thud(w));add(1.12,.6,w=>S.boing(w));add(1.2,.6,w=>S.sparkle(w,.05));
+  add(0,9.5,(w,d)=>S.crickets(w,d),true);
+  groove(1.6,5.6,112,[[60,64,67],[65,69,72]],{kick:.35});add(4,.6,w=>S.boing(w));
+  add(5.8,3.8,(w,d)=>{[60,63,67].forEach(n=>I.trem(n,w,d,.02))},true);add(6,1,(w,d)=>S.inhale(w,d));add(7.25,.9,(w,d)=>S.inhale(w,d));add(8.4,1.15,(w,d)=>S.inhale(w,d));add(8.6,.9,(w,d)=>S.slideUp(w,d));
+  add(SNZ,1,w=>S.sneeze(w));add(SNZ,1.6,w=>S.boom(w));add(SNZ+.1,1.5,(w,d)=>S.shimmer(w,d,.03));
+  for(let i=0;i<14;i++)add(SNZ+.4+i*.07+hash(i)*.05,.05,w=>S.click(w));
+  add(11.2,.2,w=>S.bark(w));add(11.55,.2,w=>S.bark(w));
+  groove(11.6,20.4,132,[[57,60,64],[53,57,60],[55,59,62],[52,56,59]],{kick:.35,uke:.045,clap:.12});
+  [17.9,18.9,19.7].forEach(tt=>add(tt,.5,(w,d)=>S.slideDown(w,.45)));[18.5,19.3].forEach(tt=>add(tt,.4,(w,d)=>S.slideUp(w,.35)));add(20.1,1.2,w=>S.down(w));
+  add(20.6,.2,w=>S.pop(w));add(21.8,.7,(w,d)=>S.whoosh(w,.7,.35));[22.7,22.9,23.05].forEach(tt=>add(tt,.3,w=>S.thud(w)));add(23.2,.1,w=>S.click(w));add(23.4,.7,(w,d)=>S.whoosh(w,.7,.3));
+  for(let s=23.5;s<24.3;s+=.14)add(s,.1,w=>S.step(w));
+  pads(24.3,1.5,[[57,60,64],[55,59,62]],.03);add(26.6,.5,(w,d)=>S.slideUp(w,.5));add(27.3,.1,w=>S.click(w));add(27.35,.6,w=>S.sparkle(w,.05));add(28.4,1.2,w=>S.tada(w));
+  for(let i=0;i<10;i++)add(28.4+hash(i+3)*3,.05,w=>S.click(w));
+  groove(28.4,33.8,96,[[57,60,64],[62,65,69],[64,68,71],[57,60,64]],{bass:.22,uke:.04,kick:.45});
+  add(34,3.3,(w,d)=>{[60,63,67].forEach(n=>I.trem(n,w,d,.02))},true);add(34.2,.9,(w,d)=>S.inhale(w,d));add(35.3,1.2,(w,d)=>S.inhale(w,d));add(35.6,1.6,(w,d)=>S.slideUp(w,1.6));
+  add(SNZ2,.6,w=>S.sneeze(w,.3));add(SNZ2+.05,.3,w=>S.pop(w));add(SNZ2+.1,.6,w=>S.sparkle(w,.04));
+  groove(38.3,44,120,[[60,64,67],[55,59,62],[57,60,64],[53,57,60]],{kick:.4});add(41.8,.4,w=>S.twinkle(w,4));
+  jingle(44.2,.06);add(44,1.2,w=>S.tada(w));pads(44,2,[[48,55,60,64],[53,57,60,65],[55,59,62,67]],.028);
+ }};
+boot(EP_);
+</script></body></html>

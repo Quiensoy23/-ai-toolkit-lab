@@ -1,0 +1,178 @@
+# LEO Y LUMI — Biblia de la serie (piloto)
+
+**Formato:** Shorts verticales 1080×1920, 50–54 s, un episodio diario.
+**Público:** todas las edades. Sin violencia, sin miedo real, sin productos ni marcas.
+**Idioma:** español neutro. Los personajes hablan en "jerigonza" (sílabas sintetizadas) y todo se entiende por los **subtítulos grabados en el video**, así funciona sin volumen y en cualquier país hispano.
+
+## Premisa
+Lumi es una estrella fugaz que se cayó en la azotea de Leo (corto «LUMI»). Volvió al cielo, pero **cada noche baja a visitarlo**. Lumi no conoce la Tierra: cada episodio descubre una cosa nueva y algo sale gracioso, y termina con un momento tierno.
+
+## Personajes
+| | Quién es | Cómo se ve | Cómo habla |
+|---|---|---|---|
+| **Leo** | Niño de 9 años, curioso y valiente a medias. Le da miedo la oscuridad, pero lo intenta. | Pelo rojo despeinado, sudadera turquesa, bufanda amarilla. | Jerigonza aguda + subtítulo. |
+| **Lumi** | Estrella fugaz, bebé de las estrellas. Torpe, entusiasta, brilla más cuando siente mucho. | Estrella amarilla de 5 puntas con cara. Su brillo cambia con la emoción. | Solo dice "¡Pip!"; el subtítulo traduce entre paréntesis. |
+| **Michi** | Gatito callejero que vive en el tanque de agua. | Gato negro, ojos amarillos que brillan. | "¡Miau!" |
+| **Vecinos** | Nunca se ven, solo sus globos de diálogo desde las ventanas. | — | Jerigonza grave. |
+
+## Mundo
+Una sola locación reutilizable: **la azotea de Leo** (antena con luz roja, tanque de agua, macetas, guirnalda de focos), la ciudad de noche detrás y un cielo que puede llenarse de estrellas.
+
+## Reglas de cada episodio (plantilla)
+1. **Gancho (0–3 s):** algo pasa en el primer segundo. El título aparece arriba sin detener la acción.
+2. **Problema (3–20 s):** Lumi descubre o provoca algo.
+3. **Intento gracioso (20–35 s):** Leo y Lumi lo resuelven a su manera.
+4. **Remate (35–45 s):** un último chiste o un momento tierno.
+5. **Tarjeta final (últimos 5 s):** logo, avance de mañana y una pregunta para los comentarios.
+
+Las líneas son cortas (≤ 8 palabras) y caben en 2 renglones. Lumi aprende algo en cada capítulo, así que hay continuidad sin obligar a ver los anteriores.
+
+## Música y sonido
+Todo es sintetizado en el propio motor: música original, efectos y voces. No hay audio con derechos de autor.
+El **jingle de la serie** (8 notas de campanita) suena al inicio y en la tarjeta final.
+
+---
+
+# GUION 1 — «¡Demasiado brillante!» (50 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Lumi cae del cielo como cometa y rebota en la azotea. | — |
+| 1.6 | Leo saluda feliz. | LEO: ¡Lumi! ¡Viniste! |
+| 4.0 | Lumi salta de gusto. | LUMI: ¡Pip-pip! |
+| 6.0 | A Lumi le pica la nariz, se echa hacia atrás. | LUMI: ¿A... aaa...? |
+| 7.4 | Leo se preocupa. | LEO: Oh, no... ¿vas a estornudar? |
+| 9.6 | **¡ACHÍS!** Destello enorme, Leo sale empujado, toda la ciudad enciende sus luces. Un perro ladra. | — |
+| 12.0 | Globos desde las ventanas. | VECINO: ¡¿Quién prendió el sol?! / VECINA: ¡Son las tres de la mañana! |
+| 14.6 | Lumi suda, no puede bajar su brillo. | LUMI: ¡Pi-pip! (¡No puedo apagarme!) |
+| 16.0 | Leo se tapa los ojos. | LEO: ¡Lumi, brillas demasiado! |
+| 18–20 | Lumi aprieta los ojos para apagarse, parpadea y vuelve a brillar. Se pone triste. | — |
+| 20.8 | Leo tiene una idea y sale corriendo. | LEO: ¡Espera! ¡Tengo una idea! |
+| 23.6 | Regresa con lentes de sol y unos lentes chiquitos. | — |
+| 24.8 | | LEO: ¡Lentes de sol! Unos para ti. |
+| 26.6 | Le pone los lentes a Lumi: *clic*. El brillo baja y la ciudad se vuelve a dormir. | — |
+| 29.2 | | LUMI: ¡Pi-pip! (¡Me veo genial!) |
+| 31.0 | Pose de "cool". | LEO: ¡Somos los más cool del barrio! |
+| 34.2 | Otra vez la comezón... | LUMI: ¿A... aaa...? |
+| 35.6 | Leo entra en pánico. | LEO: ¡No, no, no, no! |
+| 37.4 | Estornudo chiquitito: *achís* y unas chispitas. | — |
+| 38.6 | Risa de alivio. | LEO: ¡Ja, ja! ¡Salud, Lumi! |
+| 40.8 | Lumi guiña el ojo. | LUMI: ¡Pi-pi-pip! (¡Gracias!) |
+| 44–50 | Tarjeta final. Mañana: «El apagón». | |
+
+# GUION 2 — «El apagón» (52 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.4 | Leo y Lumi sentados. Los focos parpadean, *zzzt*: la ciudad se apaga como una ola. Solo queda la luz de Lumi. | — |
+| 2.6 | | LEO: ¡Ay! ¿Qué pasó? |
+| 4.6 | | LUMI: ¿Pip? |
+| 6.2 | Leo tiembla. | LEO: Lumi... no me gusta la oscuridad. |
+| 9.3 | "Miau" misterioso: dos ojos brillan sobre el tanque. | — |
+| 10.4 | Leo da un brinco. | LEO: ¡¿Q-qué es eso?! |
+| 12.3 | Lumi se infla y brilla con todas sus fuerzas. | LUMI: ¡Pip! (¡Yo te ilumino!) |
+| 14.6 | La luz revela... un gatito. | MICHI: ¡Miau! |
+| 15.6 | | LEO: Ah... era solo un gatito. |
+| 19.0 | Lumi suda del esfuerzo. | LEO: Ya no tengo miedo, Lumi. Descansa. |
+| 21–22 | Lumi se desinfla aliviada. | — |
+| 23–26 | La cámara sube: sin luces en la ciudad aparece la Vía Láctea. | |
+| 24.6 | | LEO: ¡Wow! ¡Mira cuántas estrellas! |
+| 27.4 | | LUMI: ¡Pi-pi-pip! (¡Ahí vive mi familia!) |
+| 30.0 | Varias estrellas parpadean en ola, como saludando. | — |
+| 31.0 | Leo saluda al cielo. | LEO: ¡Hola, familia de Lumi! |
+| 34–36 | Michi baja del tanque y se acurruca junto a ellos. | — |
+| 36.8 | | LEO: La oscuridad no da miedo... si estamos juntos. |
+| 41.2 | Vuelve la luz en ola. | — |
+| 42.8 | | LEO: ¡Volvió la luz! |
+| 44.6 | | LEO: Aunque... me gustaban más las estrellas. |
+| 46.4 | Leo apaga su guirnalda: *clic*. Lumi guiña. | LUMI: ¡Pip! |
+| 47.5–52 | Tarjeta final. Mañana: «Dibujos en el cielo». | |
+
+# GUION 3 — «Dibujos en el cielo» (54 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Leo, en gorro de dormir, bosteza enorme. Michi duerme en el tanque. | — |
+| 2.2 | | LEO: No puedo dormir... |
+| 4.2 | Lumi piensa. | LUMI: ¿Pip? |
+| 5.8 | ¡Idea! Lumi se pone un casquito. | LUMI: ¡Pip-pip! (¡Mira esto!) |
+| 7.6 | Despega como cohete; la cámara sube al cielo. | — |
+| 9–12 | Lumi une estrellas con líneas: un gato. | — |
+| 12.4 | | LEO: ¡Un gatito! |
+| 14.2 | Leo señala. | LEO: ¡Ahora un cohete! |
+| 15–18 | Constelación de cohete, con fuego que parpadea. | — |
+| 18.6 | | LEO: ¡Genial! |
+| 20.0 | | LEO: ¿Y un dinosaurio? |
+| 21–24 | Lumi lo intenta... y se enreda en un garabato. Queda mareado, con el casco chueco. | LUMI: ¡Pi-pi-piiip! (¡Me mareé!) |
+| 25.2 | | LEO: ¡Ja, ja! ¡Es un dino-espagueti! |
+| 28–29 | Leo bosteza. | LEO: Una más... ¿nos dibujas a nosotros? |
+| 31–36 | Constelación final: un niño y una estrella de la mano. | LUMI: ¡Pip! |
+| 37.0 | La cámara baja. | LEO: Somos nosotros... |
+| 39.2 | Leo junta las manos y pide un deseo. | LEO: Deseo... que seamos amigos para siempre. |
+| 42–44 | Lumi baja. Leo se queda dormido: Z z z. | — |
+| 45.4 | Lumi baja su luz y la constelación parpadea. | LUMI: pip... (Buenas noches, Leo) |
+| 48–54 | Tarjeta final: «¿Qué dibujamos mañana? ¡Escríbelo!» | |
+
+# GUION 4 — «La sorpresa de Lumi» (52 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Lumi llega como cometa, emocionada. | LUMI: ¡Pip-pip! (¡Tengo una sorpresa!) |
+| 3.5 | | LEO: ¿Una sorpresa? ¿Para mí? |
+| 5.6 | Leo cierra los ojos; Lumi despega al cielo: ¡FIUUU! | LUMI: ¡Pip! (¡Cierra los ojos!) |
+| 8.6–9.9 | | LEO: ¿Ya? / LUMI: ¡Pip! (¡Ábrelos!) |
+| 11.3 | La cámara sube: ¡lluvia de estrellas fugaces! Lumi la dirige como orquesta. | LEO: ¡Wow! ¡Una lluvia de estrellas! |
+| 14.5 | | LEO: ¡Hay que pedir deseos! |
+| 16–23 | Un deseo por cada estrella, cada vez más rápido. | LEO: ¡Un helado gigante! / ¡Una bici con cohetes! / ¡Que no haya tarea! / ¡Un dinosaurio! |
+| 23.6 | Leo se marea con estrellitas girando; Michi brinca para atraparlas. | LEO: ¡Son demasiadas! ¡Ya no sé qué pedir! |
+| 27.4 | Lumi baja riéndose. | LUMI: ¡Pi-pi-pip! (¡Ja, ja!) |
+| 29.6 | Se sientan juntos. | LEO: Lumi... ¿y tú? ¿Qué deseas? |
+| 31.8 | Cruza una estrella dorada, lenta. Lumi cierra los ojos y pide su deseo. | — |
+| 35–37 | Lumi guiña: ¡Shhh! | LEO: ¿Qué pediste? / LUMI: ¡Pip! (¡Es secreto!) |
+| 39.2 | | LEO: Pues yo ya pedí como cien deseos. |
+| 41.3 | Pasa una más; Leo pide por reflejo. | LEO: ¡Y otra sorpresa mañana! |
+| 43.6 | | LUMI: ¡Pi-pip! (¡Trato hecho!) |
+| 46.2–52 | Tarjeta final. Mañana: «¡Hipo!» | |
+
+# GUION 5 — «¡Hipo!» (52 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.5 | ¡HIP! Lumi brinca y se vuelve rosa. Cada hipo la cambia de color. | — |
+| 1.8 | | LEO: ¿Lumi? ¿Tienes hipo? |
+| 3.8–6.4 | ¡HIP! verde... ¡HIP! azul. | LUMI: ¡Pi-pip! (¡No se me quita!) |
+| 7.2 | | LEO: ¡Tranquila! Yo sé cómo quitarlo. |
+| 9.6 | Plan A. | LEO: ¡Aguanta la respiración! |
+| 10.8–13.4 | Cuenta 1... 2... 3... Lumi se infla y se pone morada; Leo también aguanta. | — |
+| 13.5 | ¡HIP! ¡PFFFFF! Lumi sale volando como globo desinflado. | LUMI: ¿Pi-pip? (¿Qué pasó?) |
+| 16.8 | Leo se esconde. | LEO: Plan B: ¡un susto! |
+| 20.5 | Leo salta: ¡BUUUU! Lumi ni se inmuta. ¡HIP! | LUMI: ¿Pip? |
+| 23.6 | | LEO: Ay... ni un poquito de miedo. |
+| 25.6–28.6 | Cada hipo empuja a Lumi hacia el tanque... ¡BONK! Michi despierta. | LEO: Mmm... ¿qué más funciona? |
+| 29.6 | Lumi se voltea: cara a cara con Michi. Silencio. | — |
+| 30.8 | ¡MIAU! Lumi sale disparada al cielo gritando ¡PIIIIIP! | — |
+| 33.2 | Lumi cae y rebota junto a Leo. | LEO: ¿Lumi...? |
+| 36.6 | Silencio... no hay hipo. | LEO: ¡Se te quitó el hipo! |
+| 38.6 | | LUMI: ¡Pip-pip! (¡Gracias, Michi!) |
+| 40.5 | Michi se vuelve a dormir. | LEO: ¡Ja, ja! Michi es el mejor doct... |
+| 42.6 | ¡HIP! Ahora Leo tiene hipo. | LUMI: ¡Pi-pi-pi! (¡Ahora tú!) |
+| 45.0 | ¡HIP! | LEO: ¡Ay, no! ¡Michi, ayúdame! |
+| 47.6–52 | Tarjeta final. Mañana: «Lluvia de noche» | |
+
+# GUION 6 — «Lluvia de noche» (53.5 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Nubes cubren el cielo. Lumi llega. | LEO: ¡Hola, Lumi! |
+| 2.8 | Relámpago y trueno. | — |
+| 3.8 | Cae una gota sobre Lumi: ¡TSSS!, sale vapor. | LUMI: ¡Pi-pip! (¡El agua me apaga!) |
+| 6.4 | Empieza a llover; Lumi se va apagando, gris y temblando. | LEO: ¡Oh, no! ¡Te estás apagando! |
+| 9.4 | Leo sale corriendo. | LEO: ¡Aguanta, Lumi! ¡Ya vuelvo! |
+| 12.4 | Regresa con un paraguas enorme: ¡FUMP! | — |
+| 14–15 | Lumi vuelve a brillar. | LUMI: ¡Pi-pip! (¡Gracias, Leo!) |
+| 16.8 | Michi, empapado, corre bajo el paraguas. | LEO: ¡Ja! ¡Michi también! |
+| 19.8 | Michi se sacude y moja a Lumi: ¡TSS-TSS! | LUMI: ¡Pip! (¡Michi!) / MICHI: ¿Miau? |
+| 24.0 | | LEO: Oye, Lumi... ¡brilla fuerte! |
+| 26.1 | Lumi brilla con todo y la luz en la lluvia forma un arcoíris. | LUMI: ¡Piiip! |
+| 28.8 | | LEO: ¡Un arcoíris... de noche! |
+| 31.2 | | LUMI: ¡Pi-pip! (¡Lo hice yo!) |
+| 33–35 | Deja de llover; vuelven las estrellas; quedan charcos. | LEO: ¡Ya paró la lluvia! |
+| 36.6 | Leo mira el charco con cara de travieso. | LEO: Y ahora... ¡a saltar! |
+| 38.8 | ¡SPLASH! El agua salpica a Lumi: ¡TSSSSS!, se apaga toda. | LEO: ¡Uy! ¡Perdón, Lumi! |
+| 42.4 | ¡POP! Lumi se vuelve a encender y ve el charco. | LUMI: ¡Pip! (¡Hay estrellas en el piso!) |
+| 44.6 | | LEO: ¡Ja, ja! ¡Son reflejos, Lumi! |
+| 48–53.5 | Tarjeta final. | |
