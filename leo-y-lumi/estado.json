@@ -31,7 +31,7 @@
       "fecha": "2026-12-09",
       "postId": "3cedb431-b3a5-48c4-a89c-5bf496cb914e",
       "videoId": "lXtJC5CY3FY",
-      "estado": "programado"
+      "estado": "publicado"
     },
     {
       "n": 3,
@@ -68,10 +68,41 @@
       "postId": "5a53f73f-38ea-488b-9b62-0edc83eb2af9",
       "videoId": "k2H_mb5TRA8",
       "estado": "programado"
+    },
+    {
+      "n": 7,
+      "titulo": "El cumpleaños de Leo",
+      "youtube_titulo": "¡No puede apagar la vela de su pastel! | Leo y Lumi #7",
+      "fecha": "2026-12-14",
+      "postId": "9c696243-cc30-4fe8-9855-7f347f7cd31d",
+      "revision": "32033a58",
+      "videoId": null,
+      "estado": "borrador"
+    },
+    {
+      "n": 8,
+      "titulo": "Michi y la luna",
+      "youtube_titulo": "¡Atrapó la luna en una cubeta! | Leo y Lumi #8",
+      "fecha": "2026-12-15",
+      "postId": "d0fd4b8b-c15c-40fa-85b9-a12e5e0b588c",
+      "revision": "a4779422",
+      "videoId": null,
+      "estado": "borrador"
+    },
+    {
+      "n": 9,
+      "titulo": "La primera nevada",
+      "youtube_titulo": "Una estrella que derrite la nieve | Leo y Lumi #9",
+      "fecha": "2026-12-16",
+      "postId": "221c1359-09b4-490d-883f-e30d0afe1b0d",
+      "revision": "ca4de6d7",
+      "videoId": null,
+      "estado": "borrador"
     }
   ],
   "pagina_entrega": {
     "slug": "9c21f9cb-83ec-420f-84d8-41442922fc06",
-    "url": "https://claude.ai/artifact/LHEhQksrZyRe11yaJZDDMF"
+    "url": "https://claude.ai/artifact/LHEhQksrZyRe11yaJZDDMF",
+    "version": "1796931301-b705"
   }
 }
