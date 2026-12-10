@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leo y Lumi · Ep. 8</title></head>
+<body><script src="engine.js"></script><script>
+// EPISODIO 8 — Michi y la luna
+const LS=1.6,MOON=[780,430],HOME=[600,GY-440],MOONT=[690,335],TIRED=[338,GY-388],ABOVE=[600,GY-255],BK=[600,GY],CATT=[895,GY-330],CATF=[718,GY];
+const RIP=[[22.3,1],[27.55,1.5],[39.1,.8],[40.25,.8]];
+const WY=GY-70;
+function leoX(t){if(t<18.6)return 330;if(t<19.8)return lerp(330,-200,seg(t,18.6,19.8));if(t<20.4)return -200;if(t<21.9)return lerp(-200,440,seg(t,20.4,21.9));return 440}
+const cover=t=>ease(seg(t,32.2,33.6))*(1-ease(seg(t,41.6,43)));
+function cloudX(t){if(t<31.6)return 1500;if(t<33.6)return lerp(1500,760,ease(seg(t,31.6,33.6)));if(t<41.6)return 760+sin((t-33.6)*.8)*10;return lerp(760,60,ease(seg(t,41.6,43.6)))}
+function bigMoon(t){const p=skyW(MOON),v=1-.8*cover(t);x.save();x.globalCompositeOperation='lighter';glow(p[0],p[1],360,[210,200,255],.42*v);glow(p[0],p[1],170,[255,240,200],.35*v);x.restore();
+ x.save();x.fillStyle='#fff3d6';oval(p[0],p[1],100,100);x.fill();x.clip();x.fillStyle='#efdcb4';[[-34,-22,22],[28,18,28],[-10,44,14],[40,-40,12],[-52,22,10]].forEach(([a,b,r])=>{oval(p[0]+a,p[1]+b,r,r*.9);x.fill()});
+ x.fillStyle='rgba(255,255,255,.35)';oval(p[0]-30,p[1]-36,46,30);x.fill();x.restore()}
+function cloud(t){const cx=cloudX(t);if(cx>1400)return;const p=skyW([cx,MOON[1]+10]),P=[[-130,26,70],[-60,-18,92],[40,-36,96],[128,10,76],[10,34,104],[-170,46,44],[176,44,48]];
+ x.save();x.fillStyle='#423d82';P.forEach(([a,b,r])=>{oval(p[0]+a,p[1]+b,r,r*.8);x.fill()});x.fillStyle='#2a2659';P.forEach(([a,b,r])=>{oval(p[0]+a,p[1]+b+16,r*.96,r*.74);x.fill()});x.restore();
+ const c=cover(t);if(c>.05){x.save();x.globalCompositeOperation='lighter';glow(p[0],p[1]-60,240,[200,190,255],.18*c);x.restore()}}
+function ripAmp(t){let a=0;for(const[t0,k]of RIP)if(t>=t0)a+=k*Math.exp(-(t-t0)*1.7);return a}
+function lastRip(t){let r=null;for(const e of RIP)if(t>=e[0])r=e;return r}
+function bucket(bx,by,full,t,refl){x.save();x.lineJoin='round';const h=78;
+ x.strokeStyle=OUT;x.lineWidth=4;x.beginPath();x.ellipse(bx,by-h,76,22,0,PI,TAU);x.stroke();
+ x.fillStyle='#8fa6d4';x.beginPath();x.moveTo(bx-76,by-h);x.lineTo(bx-60,by);x.quadraticCurveTo(bx,by+12,bx+60,by);x.lineTo(bx+76,by-h);x.ellipse(bx,by-h,76,22,0,0,PI);x.closePath();x.fill();x.stroke();
+ x.strokeStyle='#6c80b0';x.lineWidth=5;x.beginPath();x.moveTo(bx-71,by-h+22);x.quadraticCurveTo(bx,by-h+44,bx+71,by-h+22);x.stroke();x.beginPath();x.moveTo(bx-64,by-14);x.quadraticCurveTo(bx,by+2,bx+64,by-14);x.stroke();
+ x.fillStyle='rgba(255,255,255,.35)';x.fillRect(bx-48,by-h+30,10,36);
+ x.fillStyle=full?'#1b2a63':'#2f3c74';x.strokeStyle=OUT;x.lineWidth=4;oval(bx,by-h+6,70,19);x.fill();
+ if(refl){x.save();oval(bx,by-h+6,70,19);x.clip();refl(bx,by-h+6);x.restore()}
+ x.strokeStyle=OUT;x.lineWidth=4;oval(bx,by-h,76,22);x.stroke();
+ x.strokeStyle='#5a6690';x.lineWidth=5;x.beginPath();x.moveTo(bx-74,by-h-4);x.quadraticCurveTo(bx,by-h-150,bx+74,by-h-4);x.stroke();x.restore()}
+function reflection(t){return(cx,cy)=>{const a=ripAmp(t),settle=seg(t,22.3,23.1),mv=(1-cover(t))*settle;
+ for(let i=0;i<8;i++){const y0=cy-20+i*5,dx=a*16*sin(i*1.9+t*13);x.save();x.beginPath();x.rect(cx-80,y0,160,5.2);x.clip();
+  if(mv>0){x.globalAlpha=mv;x.save();x.globalCompositeOperation='lighter';glow(cx-10+dx,cy,46,[255,240,200],.5);x.restore();x.fillStyle='#fff3d6';oval(cx-10+dx,cy,24,14);x.fill();x.fillStyle='#efdcb4';oval(cx-18+dx,cy-4,6,4);x.fill()}
+  if(t>=37.4){const k=seg(t,37.4,38),ly=cx+26+dx*1.2;x.globalAlpha=k;x.save();x.globalCompositeOperation='lighter';glow(ly,cy+2,44,[255,210,110],.7);x.restore();x.fillStyle='#ffe14a';x.beginPath();for(let j=0;j<10;j++){const r=j%2?6:14,an=-PI/2+j*PI/5;x.lineTo(ly+cos(an)*r,cy+2+sin(an)*r*.6)}x.closePath();x.fill()}
+  x.restore()}
+ const e=lastRip(t);if(e&&a>.05){x.strokeStyle=`rgba(200,220,255,${min(.7,a*.5)})`;x.lineWidth=2.5;for(let j=0;j<3;j++){const r=((t-e[0])*70+j*24)%84;oval(cx-10,cy,r,r*.28);x.stroke()}}}}
+function lumiPos(t){const bob=sin(t*2.1)*10;
+ if(t<2){const k=ease(seg(t,.6,2));return[lerp(1180,HOME[0],k),lerp(240,HOME[1],k)-120*sin(PI*k)]}
+ if(t<8.8)return[HOME[0],HOME[1]+bob-40*sin(PI*seg(t,6.8,7.3))];
+ if(t<10.6){const k=ease(seg(t,8.8,10.6));return[lerp(HOME[0],MOONT[0],k)+60*sin(PI*k),lerp(HOME[1],MOONT[1],k)]}
+ if(t<12.6)return[MOONT[0]+sin(t*40)*5,MOONT[1]+sin(t*33)*4+12*seg(t,11.6,12.6)];
+ if(t<14.2){const k=seg(t,12.6,14.2),e=k*k;return[lerp(MOONT[0],TIRED[0],ease(k))+sin(k*12)*30*(1-k),lerp(MOONT[1],TIRED[1],e)]}
+ if(t<19){return[TIRED[0],TIRED[1]+sin(t*1.4)*4-14*abs(sin(PI*seg(t,14.2,14.6)))]}
+ if(t<20){const k=ease(seg(t,19,20));return[lerp(TIRED[0],480,k),lerp(TIRED[1],GY-470,k)]}
+ if(t<36.6)return[480,GY-470+bob];
+ if(t<37.6){const k=ease(seg(t,36.6,37.6));return[lerp(480,ABOVE[0],k),lerp(GY-470,ABOVE[1],k)-60*sin(PI*k)]}
+ return[ABOVE[0],ABOVE[1]+bob*.6]}
+const PZ=[[0,'idle'],[4.6,'think'],[6.6,'idle'],[8.8,'point'],[10,'idle'],[16.9,'think'],[17.9,'point'],[18.5,'walk'],[21.9,'give'],[22.5,'point'],[24,'idle'],[28.3,'startle'],[29,'idle'],[29.6,'think'],[30.9,'idle'],[34.7,'startle'],[35.5,'idle'],[43.7,'jump'],[44.4,'point'],[46,'idle']];
+const EX=[[0,'happy'],[3,'curious'],[6.8,'surprised'],[8.6,'joy'],[11,'surprised'],[13,'worried'],[14.6,'sad'],[16.9,'curious'],[17.9,'joy'],[19.6,'determined'],[22.2,'joy'],[26,'curious'],[27.5,'surprised'],[28.6,'laugh'],[29.6,'happy'],[32,'curious'],[33.6,'sad'],[34.7,'worried'],[36.4,'surprised'],[37.8,'happy'],[39.4,'laugh'],[42.2,'surprised'],[43.8,'joy'],[45,'laugh']];
+const LEX=[[0,'happy'],[3,'sad'],[6.8,'determined'],[10.6,'strain'],[12.6,'dizzy'],[14.4,'worried'],[17.9,'surprised'],[18.6,'happy'],[27.5,'surprised'],[28.6,'laugh'],[33.6,'sad'],[36.2,'determined'],[37.8,'happy'],[39.2,'laugh'],[42.2,'surprised'],[43.8,'laugh'],[45.6,'wink']];
+
+var EP_={num:8,title:'Michi y la luna',END:52.5,endAt:47,poster:39.8,next:'«La primera nevada»',
+ ask:'¡Nos vemos mañana en la azotea!',
+ lines:[[3,'MICHI','Miaaau...',{d:1.4}],[4.6,'LEO','Michi quiere la luna.',{d:1.9}],[6.8,'LUMI','¡Pip! (¡Yo se la traigo!)',{d:1.9}],
+  [14.6,'LUMI','Pi... pip... (¡Está lejísimos!)',{d:2.2}],[16.9,'LEO','Mmm... ¡tengo una idea!',{d:1.6}],
+  [22.5,'LEO','¡Mira, Michi! ¡La luna en una cubeta!',{d:2.6}],[26,'MICHI','¿Miau?',{d:1}],[28.3,'MICHI','¡MIAU!',{d:.9}],[29.6,'LEO','Espera... ya vuelve.',{d:1.8}],
+  [33.6,'MICHI','Miau...',{d:1.1}],[34.8,'LEO','¡Oh, no! ¡Una nube!',{d:1.6}],[36.5,'LUMI','¡Pip! (¡Ahora yo soy tu luna!)',{d:2.3}],
+  [39.4,'LUMI','¡Pi-pi! (¡Me hace cosquillas!)',{d:2.3}],[43.9,'LEO','¡Ahora Michi tiene dos lunas!',{d:2.4}]],
+ scene(t){
+  const [cx,cy,cz]=keys(t,[[0,560,640,1.1],[2.6,560,640,1.1],[4,560,1060,1.3],[8.8,560,1060,1.3],[10.2,560,760,1.1],[12.6,560,760,1.1],[13.8,560,1060,1.3],[18.2,560,1060,1.3],[18.8,520,1100,1.25],[21.6,520,1100,1.25],[22.6,610,1130,1.5],[31.4,610,1130,1.5],[32.4,600,1060,1.35],[35.8,600,1060,1.35],[36.8,610,1130,1.5],[41.4,610,1130,1.5],[42.6,600,1060,1.35]]);
+  CAM={x:cx,y:cy,z:cz,sx:0,sy:0};
+  drawSky(t,{stars:.5,moon:0});setCam(CAM);bigMoon(t);cloud(t);drawCity(t,()=>.3);drawRoof(t,{lights:1});
+  // Michi
+  const hk=seg(t,24.6,25.4);let cp=t<24.6?CATT:t<25.4?[lerp(CATT[0],CATF[0],hk),lerp(CATT[1],CATF[1],hk)-130*sin(PI*hk)]:CATF.slice();
+  if(t>=28.3&&t<29)cp=[cp[0]+30*sin(PI*seg(t,28.3,29)),cp[1]-60*sin(PI*seg(t,28.3,29))];
+  const purr=(t>=30.6&&t<32)||t>=45.8;
+  // Leo
+  const LX=leoX(t),walking=t>=18.5&&t<21.9,face=t>=18.5&&t<20.2?-1:1,lp=lumiPos(t);
+  let pose=poseTrack(t,PZ,t*(walking?9:4),.25);if(t>=43.7&&t<44.4)pose.dy-=55*sin(PI*seg(t,43.7,44.4));
+  const ldx=lp[0]-LX,ldy=lp[1]-(GY-270),ln=Math.hypot(ldx,ldy);
+  const look=t>=22.4&&t<36.2?[.9,.5]:[ldx/ln,ldy/ln];
+  const lo={s:LS,face,expr:pick(t,EX),look,mouth:mouthOf('LEO',t),blush:t>=43.8&&t<46,tilt:t>=29.6&&t<30.9?.1:0,wind:.15};
+  const pts=leoPts(LX,GY,pose,lo);
+  // cubeta
+  if(t>=20.4){let b=[pts.hand[0]+10,pts.hand[1]+108];if(t>=21.9){const k=ease(seg(t,21.9,22.3));b=[lerp(b[0],BK[0],k),lerp(b[1],BK[1],k)]}
+   bucket(b[0],b[1],1,t,t>=22.3?reflection(t):null)}
+  drawLeo(LX,GY,pose,lo,t);
+  drawCat(cp[0],cp[1],{s:1.25,face:1},t);catEyes(cp[0],cp[1],{s:1.25,face:1,lx:t<24.6?-1.4:-1.6,glowA:.7,closed:purr},t);
+  // patita
+  const PW=[[27.15,27.9],[38.8,39.4],[39.95,40.55]];for(const[a,b]of PW)if(t>=a&&t<b){const k=sin(PI*seg(t,a,b)),s0=[cp[0]-26,cp[1]-46],s1=[BK[0]+34,WY-4],px=lerp(s0[0],s1[0],k),py=lerp(s0[1],s1[1],k)-30*sin(PI*k);
+   x.save();x.lineCap='round';x.strokeStyle='#07060f';x.lineWidth=13;x.beginPath();x.moveTo(s0[0],s0[1]);x.quadraticCurveTo((s0[0]+px)/2,min(s0[1],py)-20,px,py);x.stroke();x.fillStyle='#07060f';oval(px,py,10,8);x.fill();x.restore()}
+  // Lumi
+  if(t>=.6&&t<2){const P=[];for(let i=0;i<14;i++){const tt=t-i*.04;if(tt<.6)break;P.unshift(lumiPos(tt))}trail(P,1.3,1)}
+  if((t>=8.8&&t<10.6)||(t>=12.6&&t<14.2)||(t>=36.6&&t<37.6)){const P=[];for(let i=0;i<12;i++)P.unshift(lumiPos(t-i*.035));trail(P,.9,.8)}
+  const far=t>=8.8&&t<14.2?sin(PI*seg(t,8.8,14.2))**.5:0,ls=1.3-.62*far;
+  const lpow=t>=12.6&&t<17?.6:t>=33.6&&t<36.4?.8:1;
+  drawLumi(lp[0],lp[1],{s:ls,pow:lpow,glowMul:t>=37.6?1.3:1,expr:pick(t,LEX),look:[(LX-lp[0])>0?1:-1,.2],mouth:mouthOf('LUMI',t),rot:t>=14.2&&t<19?.35:t>=39.1&&t<41.4?sin(t*16)*.15:0,sq:t>=14.2&&t<14.6?.8:1,sweat:t>=10.6&&t<17},t);
+  screenSpace();const sp=toScreen(lp[0],lp[1]);darkness(sp[0],sp[1],1150*CAM.z/1.45,.28+.22*cover(t));
+  fxText('¡Ñññ!',sp[0],sp[1]-110,t,10.8,1.6,{size:76,col:'#ffe14a'});
+  fxText('¡SPLASH!',190,980,t,19.9,.9,{size:86,col:'#9fe7ff',rot:-.12});
+  const bs=toScreen(BK[0],WY);fxText('¡PLIC!',bs[0]+80,bs[1]-230,t,27.6,.9,{size:76,col:'#9fe7ff'});
+  const cs=toScreen(CATF[0],CATF[1]-90);fxText('prrr...',cs[0]+40,cs[1]-90,t,30.7,1.3,{size:56,col:'#c9b8ff'});fxText('prrr...',cs[0]+40,cs[1]-90,t,45.8,1.2,{size:56,col:'#c9b8ff'});
+  fxText('¡Je, je!',sp[0]+30,sp[1]-160,t,39.2,1,{size:62,col:'#ffe14a'});
+ },
+ score(K){const{add,chord,jingle,groove,pads}=K;
+  jingle(0,.045);add(.6,1.4,(w,d)=>S.zip(w,1.2));add(2,.6,w=>S.sparkle(w,.05));add(0,47,(w,d)=>S.crickets(w,d));
+  pads(.4,2.2,[[57,60,64,67]],.026);
+  add(3,1.4,w=>S.meow(w,560,.1));pads(3,2,[[53,57,60,64],[50,53,57,62]],.03);
+  add(6.8,.4,w=>S.pop(w));groove(6.8,8.8,116,[[60,64,67],[65,69,72]],{kick:.28,uke:.05,clap:.1});
+  add(8.8,1.8,(w,d)=>S.slideUp(w,1.6));add(8.8,1.8,(w,d)=>S.whoosh(w,d,.3));
+  add(10.8,1.7,(w,d)=>{for(let i=0;i<6;i++)S.boing(w+i*.28)});
+  add(12.6,1.6,(w,d)=>S.slideDown(w,1.5));add(14.2,.3,w=>S.thud(w));add(14.3,.6,w=>S.powerDown(w));
+  pads(14.6,2.3,[[50,53,57,60]],.028);
+  add(16.9,.5,w=>S.pop(w));[[17.9,72],[18.05,76],[18.2,79]].forEach(([tt,n])=>add(tt,1,w=>I.bell(n,w,.05)));
+  for(let i=0;i<6;i++)add(18.6+i*.22,.1,w=>S.step(w));add(19.9,.8,w=>S.splash(w));for(let i=0;i<8;i++)add(20.4+i*.19,.1,w=>S.step(w));
+  add(22.15,.3,w=>S.thud(w));add(22.3,.5,w=>S.drip(w));add(22.5,1.8,(w,d)=>S.shimmer(w,d,.03));
+  pads(22.6,2.4,[[60,64,67,71],[57,60,64,69],[53,57,60,65]],.03);
+  add(24.6,.6,w=>S.meow(w,800,.08));add(25.4,.3,w=>S.thud(w));add(26,.9,w=>S.meow(w,900,.09));
+  add(27.55,.4,w=>S.drip(w));add(27.6,.6,w=>S.splash(w));add(28.3,.8,w=>S.meow(w,1000,.11));
+  add(29.6,1.6,(w,d)=>S.shimmer(w,d,.025));[[30.3,79],[30.5,84]].forEach(([tt,n])=>add(tt,1.2,w=>I.bell(n,w,.04)));add(30.6,1.4,(w,d)=>S.purr(w,d));
+  add(31.8,2,(w,d)=>S.swell(w,d));pads(32.4,1.8,[[50,53,57],[48,52,55]],.03);add(33.6,1.2,w=>S.meow(w,520,.09));add(34.8,.6,w=>S.down(w));
+  add(36.5,.4,w=>S.pop(w));add(36.6,1,(w,d)=>S.zip(w,.9));add(37.6,1,w=>S.sparkle(w,.06));
+  groove(37.8,43.6,108,[[60,64,67],[65,69,72],[57,60,64],[67,71,74]],{drums:false,uke:.05,bass:.12});
+  add(39.1,.4,w=>S.drip(w));add(40.25,.4,w=>S.drip(w));add(39.3,1,(w,d)=>{for(let i=0;i<5;i++)S.twinkle(w+i*.16,i)});
+  add(41.6,1.8,(w,d)=>S.swell(w,d));add(42.6,1.4,(w,d)=>S.shimmer(w,d,.035));
+  add(43.7,1.3,w=>S.tada(w));groove(43.9,47,120,[[60,64,67],[65,69,72]],{kick:.3,uke:.05,clap:.11});add(45.8,1.4,(w,d)=>S.purr(w,d));
+  jingle(47.2,.06);pads(47,2,[[48,55,60,64],[53,57,60,65],[55,59,62,67]],.028);
+ }};
+boot(EP_);
+</script></body></html>

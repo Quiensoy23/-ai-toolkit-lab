@@ -80,7 +80,7 @@ Si algo falla (un error de render, el límite de vidIQ, que se desconecte el can
   3. los personajes;
   4. `screenSpace()`, `darkness(sx,sy,r,a)` y textos.
   - En escenas oscuras, `skyBehind` deja ver las estrellas.
-- **Leo:** `drawLeo(x,GY,pose,{s:1.6,face,expr,look:[dx,dy],mouth:mouthOf('LEO',t),closed,blush,tilt,cap,shades,wind},t)`.
+- **Leo:** `drawLeo(x,GY,pose,{s:1.6,face,expr,look:[dx,dy],mouth:mouthOf('LEO',t),closed,blush,tilt,cap,shades,wind,noScarf},t)`. `noScarf` le quita la bufanda (ep 9).
   - Las poses se mezclan con `poseTrack(t,[[t,'nombre'],...],fase)`: idle, walk, run, jump, sit, sitUp, kneel, give, hold, startle, blown, wave, pray, press, sitPray, scared, shield, point, cool, stretch, sleep, umbrella, think, ready, boo.
   - Expresiones: happy, joy, laugh, sad, worried, surprised, shock, determined, curious, squint, yawn, sleepy, neutral.
   - `leoPts(...).hand` da la posición de la mano.
@@ -88,7 +88,7 @@ Si algo falla (un error de render, el límite de vidIQ, que se desconecte el can
   - Con `pow` menor a 0.55 parpadea y se ve gris; con más de 1.4 suma rayos, con `rays()`.
   - Expresiones: happy, surprised, closed, laugh, wink, dizzy, strain, sneeze, sad, worried, determined, neutral.
   - `trail(pts,s,a)` dibuja la estela.
-- **Michi:** `drawCat(x,y,{s:1.25,face:-1,curl},t)` y `catEyes(...)`. Su lugar es el tanque de agua, en `(895,GY-330)`.
+- **Michi:** `drawCat(x,y,{s:1.25,face:-1,curl,paw:0..1,snow:0..1},t)` (`face:1` mira a la izquierda; `paw` estira la patita; `snow` le pone gorro de nieve) y `catEyes(...)`. Episodios con utilería propia: pastel (ep 7), luna grande, nube y cubeta con reflejo (ep 8), nieve que cae y se acumula, bolas y muñeco de nieve (ep 9). Su lugar es el tanque de agua, en `(895,GY-330)`.
 - **Cielo:** constelaciones con `makeConst` / `drawConst`. `skyW([x,y])` convierte a la capa del cielo (parallax de 30 %).
 - **Texto:**
   - `lines:[[t,'LEO'|'LUMI'|'MICHI'|'VEC'|'VECA','texto',{d,n,sub}]]` crea los subtítulos y las voces de jerigonza;

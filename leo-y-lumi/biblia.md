@@ -179,6 +179,71 @@ El **jingle de la serie** (8 notas de campanita) suena al inicio y en la tarjeta
 
 ---
 
+# GUION 7 — «El cumpleaños de Leo» (52 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Leo, con gorro de fiesta, toca un espantasuegras: ¡PRRRT! Lumi llega. | — |
+| 1.6 | Leo salta junto al pastel. | LEO: ¡Lumi! ¡Hoy es mi cumpleaños! |
+| 3.6 | Confeti. | LUMI: ¡Pi-pip! (¡Feliz cumpleaños!) |
+| 5.6 | | LEO: Pero no tengo cerillos para la vela... |
+| 8.1 | Lumi se posa sobre la vela. | LUMI: ¡Pip! (¡Yo soy la vela!) |
+| 10.4 | | LEO: ¡Ja, ja! ¡La vela más bonita! |
+| 12.4 | Leo cierra los ojos. | LEO: Pido un deseo... y soplo. |
+| 14.6–19 | Tres soplidos, cada uno más fuerte; el último manda a Lumi contra el tanque: ¡BOING! | LEO: ¡Fuuu! / ¡FUUUUUUU! |
+| 22.4 | Lumi vuelve a la vela, intacta. | LEO: ¡No se apaga! |
+| 24.2 | | LUMI: ¡Pi-pip! (¡Las estrellas no se apagan!) |
+| 26.6 | Leo, triste. | LEO: ¿Y entonces mi deseo? |
+| 29.1 | Lumi finge apagarse: «pfff...». | — |
+| 30.6 | Leo salta de gusto; Michi despierta. | LEO: ¡Se apagó! ¡Se va a cumplir! / MICHI: ¡Miau! |
+| 32.4 | ¡POP! Lumi se vuelve a encender. | — |
+| 34.4 | | LEO: ¿Sabes qué pedí? / LUMI: ¿Pip? |
+| 37.6 | | LEO: Que vengas a todos mis cumpleaños. |
+| 40.6 | Corazoncitos. | LUMI: ¡Pi-pi-pip! (¡Prometido!) |
+| 43.4 | Michi brinca al pastel y lo lame: ¡ÑAM! | LEO: ¡Michi, ese es mi pastel! |
+| 46.6–52 | Tarjeta final. | |
+
+# GUION 8 — «Michi y la luna» (52.5 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Luna llena enorme. Lumi llega. | — |
+| 3.0 | Michi, en el tanque, mira la luna. | MICHI: Miaaau... |
+| 4.6 | | LEO: Michi quiere la luna. |
+| 6.8 | | LUMI: ¡Pip! (¡Yo se la traigo!) |
+| 8.8–12.6 | Lumi vuela hasta la luna y jala con todas sus fuerzas: ¡Ñññ! No se mueve. | — |
+| 12.6–14.2 | Lumi cae rendida sobre la cabeza de Leo. | LUMI: Pi... pip... (¡Está lejísimos!) |
+| 16.9 | | LEO: Mmm... ¡tengo una idea! |
+| 18.6–22 | Leo sale corriendo (¡SPLASH! fuera de cuadro) y vuelve con una cubeta de agua. | — |
+| 22.5 | La luna se refleja en el agua. | LEO: ¡Mira, Michi! ¡La luna en una cubeta! |
+| 25–28.3 | Michi baja, la toca con la patita: ¡PLIC! La luna se hace pedazos. | MICHI: ¿Miau? / ¡MIAU! |
+| 29.6 | El agua se calma y la luna se vuelve a armar. Michi ronronea. | LEO: Espera... ya vuelve. |
+| 32–35 | Una nube tapa la luna; el reflejo desaparece. | MICHI: Miau... / LEO: ¡Oh, no! ¡Una nube! |
+| 36.5 | Lumi se pone sobre la cubeta y se refleja. | LUMI: ¡Pip! (¡Ahora yo soy tu luna!) |
+| 39.1 | Michi le da patitas al reflejo de Lumi. | LUMI: ¡Pi-pi! (¡Me hace cosquillas!) |
+| 42 | La nube se va: en la cubeta están la luna y Lumi. | LEO: ¡Ahora Michi tiene dos lunas! |
+| 47–52.5 | Tarjeta final. | |
+
+# GUION 9 — «La primera nevada» (52.6 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Empieza a nevar. Lumi llega. | — |
+| 2.8 | Leo salta. | LEO: ¡Lumi! ¡Está nevando! |
+| 4.9 | Un copo cae sobre Lumi: ¡TSSS! Los copos se derriten a su alrededor. | LUMI: ¿Pip? / ¡Pip! (¡Se derriten!) |
+| 9.3 | | LEO: ¡Vamos a hacer un muñeco de nieve! |
+| 11.4–14.4 | Leo rueda una bola que crece y crece. | LEO: ¡Ya está la panza! |
+| 15.4–18.3 | Leo hace la segunda bola; Lumi la abraza: ¡TSSSSS! Se derrite. | LUMI: ¡Pip! (¡Yo ayudo!) |
+| 19.4 | Charco donde estaba la bola. | LEO: ¡Ay, Lumi! ¡Lo derretiste! / LUMI: Pip... (Perdón...) |
+| 23 | | LEO: Brilla bajito... despacito. |
+| 24.6–26.4 | Lumi brilla suave y azulado; un copo se le queda en la punta. | LUMI: ¡Pi-pip! (¡Este no se derrite!) |
+| 28.4–32 | Leo hace la cabeza y la pone: ¡PLOP! Aparecen ojos, nariz de zanahoria y brazos. | LEO: Mmm... le falta algo. |
+| 34–35 | Leo le pone su bufanda al muñeco. | LEO: ¡Mi bufanda! Ahora sí. |
+| 36.8 | Leo tiembla de frío. | LEO: ¡Brrr! |
+| 38 | Lumi se calienta, naranja, junto a Leo (el copo se derrite). | LUMI: ¡Pip! (¡Yo te caliento!) / LEO: Ahhh... calientito. |
+| 42.3 | Michi despierta con un gorro de nieve. | MICHI: ¡Miau! / LEO: ¡Michi también tiene gorro! |
+| 45.4 | Michi se sacude: ¡FUMP! | — |
+| 47.2–52.6 | Tarjeta final. | |
+
+---
+
 # PLAN DE TEMPORADA: 20 EPISODIOS
 La serie cierra en el episodio 20, el **27 de diciembre de 2026**. Las fechas y premisas de abajo son una guía: cada lote puede cambiar los detalles siempre que no repita chistes y que el arco se mantenga.
 
