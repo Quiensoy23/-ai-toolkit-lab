@@ -31,6 +31,8 @@ En el lote del 19 y el 20, después de crear los borradores, escribe `serie2/bib
 4. Revisa con `vidiq_user_videos` (canal `UCpQs3mnbl-Urzyv76nSKe9g`) que los episodios anteriores salieron. Anota las vistas del último publicado para el informe.
 5. El plan gratis de vidIQ permite **3 subidas a YouTube al día**; el contador se reinicia a medianoche del Pacífico (2:00 am CDMX). Por eso los lotes son de 3.
 
+> **Créditos de vidIQ:** el 11 de diciembre se acabaron los créditos del plan gratis. `vidiq_user_videos` cuesta 5; subir, crear borradores y publicar cuestan 0. Si no hay créditos, no revises vistas: dilo en el mensaje y sigue con el lote.
+
 ## Producir cada episodio
 1. **Guion.** Agrega una tabla `# GUION N — «Título» (≈52 s)` a `biblia.md`, siguiendo las reglas de la biblia:
    - gancho en el primer segundo, problema, intento gracioso, remate tierno o chistoso, tarjeta final de unos 5 s;

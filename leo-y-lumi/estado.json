@@ -40,7 +40,7 @@
       "fecha": "2026-12-10",
       "postId": "ae0e8eee-5c28-40fd-96b9-c5f6c2d8fb01",
       "videoId": "NkQ0GzooxRU",
-      "estado": "programado"
+      "estado": "publicado"
     },
     {
       "n": 4,
@@ -76,8 +76,8 @@
       "fecha": "2026-12-14",
       "postId": "9c696243-cc30-4fe8-9855-7f347f7cd31d",
       "revision": "32033a58",
-      "videoId": null,
-      "estado": "borrador"
+      "videoId": "98xt65La6nY",
+      "estado": "programado"
     },
     {
       "n": 8,
@@ -86,8 +86,8 @@
       "fecha": "2026-12-15",
       "postId": "d0fd4b8b-c15c-40fa-85b9-a12e5e0b588c",
       "revision": "a4779422",
-      "videoId": null,
-      "estado": "borrador"
+      "videoId": "PyTXEd8zHHE",
+      "estado": "programado"
     },
     {
       "n": 9,
@@ -96,8 +96,8 @@
       "fecha": "2026-12-16",
       "postId": "221c1359-09b4-490d-883f-e30d0afe1b0d",
       "revision": "ca4de6d7",
-      "videoId": null,
-      "estado": "borrador"
+      "videoId": "Luxtj8M3MBE",
+      "estado": "programado"
     }
   ],
   "pagina_entrega": {
