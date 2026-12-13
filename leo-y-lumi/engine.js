@@ -275,13 +275,13 @@ function fxText(txt,px,py,t,t0,d,o={}){const k=(t-t0)/d;if(k<0||k>1)return;scree
 
 // ---------- diálogos ----------
 let LINES=[];
-function setLines(arr){LINES=arr.map(([t,who,text,o={}])=>{const sp=text.replace(/\(.*\)/,'');const n=o.n||max(2,Math.round(sp.length/(who==='LUMI'?4:3.1)));return{t,who,text,n,end:t+n*.13,sub:o.sub??true,d:o.d}})}
+function setLines(arr){LINES=arr.map(([t,who,text,o={}])=>{const sp=text.replace(/\(.*\)/,'');const n=o.n||max(2,Math.round(sp.length/(who==='LUMI'||who==='ZUM'?4:3.1)));return{t,who,text,n,end:t+n*.13,sub:o.sub??true,d:o.d}})}
 function mouthOf(who,t){for(const L of LINES){if(L.who!==who||t<L.t||t>L.end)continue;const k=((t-L.t)%.13)/.1;return k<1?sin(PI*k):0}return 0}
 function subtitles(t){screenSpace();const S=LINES.filter(L=>L.sub);let cur=null;for(let i=0;i<S.length;i++){const L=S[i],nx=S[i+1]?S[i+1].t:1e9,e=L.d?L.t+L.d:min(nx-.05,max(L.end+.9,L.t+1.2+L.text.length*.045),L.t+3.4);if(t>=L.t-.05&&t<e){cur={L,a:min(1,(t-L.t+.05)/.12)*min(1,(e-t)/.15)}}}
  if(!cur)return;const{L,a}=cur;x.save();x.globalAlpha=a;x.font=`800 58px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
  const parts=L.text.match(/^(.*?)\s*(\(.*\))?$/),main=parts[1],tr=parts[2]||'';const lines=wrap(main,880);let tl=[];if(tr){x.font=`700 46px ${FONT}`;tl=wrap(tr,880)}
  const lh=70,lh2=56,H=lines.length*lh+tl.length*lh2,y0=(EP.subY?EP.subY(t):1545)-H/2;
- const col={LEO:'#ffffff',LUMI:'#ffe14a',MICHI:'#c9b8ff',VEC:'#9fe7ff'}[L.who]||'#fff';
+ const col={LEO:'#ffffff',LUMI:'#ffe14a',MICHI:'#c9b8ff',VEC:'#9fe7ff',ZUM:'#8fd8ff'}[L.who]||'#fff';
  x.font=`800 58px ${FONT}`;lines.forEach((l,i)=>{const yy=y0+lh*(i+.5);x.strokeStyle='rgba(10,5,25,.95)';x.lineWidth=14;x.strokeText(l,VW/2,yy);x.fillStyle=col;x.fillText(l,VW/2,yy)});
  x.font=`700 46px ${FONT}`;tl.forEach((l,i)=>{const yy=y0+lines.length*lh+lh2*(i+.5);x.strokeStyle='rgba(10,5,25,.95)';x.lineWidth=12;x.strokeText(l,VW/2,yy);x.fillStyle='#fff6c4';x.fillText(l,VW/2,yy)});x.restore()}
 
@@ -385,6 +385,7 @@ function voice(who,w,i){if(who==='LEO'){const f=190+((i*37)%7)*14+Math.random()*
   osc('square',f,w,.11,.05,fl,.01,.06,f*(Math.random()<.3?1.25:.92));osc('triangle',f*2,w,.11,.04,fl,.01,.06)}
  else if(who==='VEC'){const f=110+((i*29)%5)*12,fl=A.createBiquadFilter();fl.type='lowpass';fl.frequency.value=900;fl.connect(sfxBus);osc('square',f,w,.11,.05,fl,.01,.06,f*.9)}
  else if(who==='VECA'){const f=260+((i*29)%5)*20,fl=A.createBiquadFilter();fl.type='lowpass';fl.frequency.value=1600;fl.connect(sfxBus);osc('square',f,w,.11,.04,fl,.01,.06,f*1.1)}
+ else if(who==='ZUM'){const f=640+((i*41)%5)*90;osc('triangle',f,w,.1,.08,sfxBus,.005,.07,f*.78);osc('sine',f*1.5,w,.08,.025,sfxBus,.005,.06,f*1.2)}
  else if(who==='LUMI'){const f=1100+((i*53)%5)*120;osc('sine',f,w,.1,.09,sfxBus,.005,.07,f*1.4);osc('sine',f*2,w,.08,.02,sfxBus,.005,.06)}}
 // partitura: E.add(t,d,fn,sus)
 function scoreKit(){const E=[],add=(t,d,fn,sus=false)=>E.push({t,d,fn,sus});

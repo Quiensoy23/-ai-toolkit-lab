@@ -244,6 +244,59 @@ El **jingle de la serie** (8 notas de campanita) suena al inicio y en la tarjeta
 
 ---
 
+# GUION 10 — «La luciérnaga» (52.5 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Noche de azotea. Una lucecita verde parpadea entre los tendederos. | — |
+| 2.6 | Leo la señala. | LEO: ¡Mira, Lumi! ¡Una luciérnaga! |
+| 4.5–8 | La luciérnaga parpadea; Lumi contesta parpadeando. | LUMI: ¿Pip? / LEO: Cree que eres una luciérnaga gigante. |
+| 10.5–12.4 | La luciérnaga presume: da vueltas. | ¡Bzzz! |
+| 13.2 | Lumi hace un rizo enorme. | ¡FIUUU! |
+| 15.9 | La luciérnaga se sienta enfurruñada en el tendedero. | hmpf / LUMI: ¿Pi-pip? (¿Qué le pasa?) / LEO: ¡Uy! Se puso celosa. |
+| 21–23 | Michi salta sobre la luciérnaga; Lumi lo deslumbra con un destello. | MICHI: ¡MIAU! |
+| 25–27.5 | La luciérnaga, a salvo, suelta corazoncitos. | LUMI: ¡Pip! (¡Ya pasó!) / LEO: Te está dando las gracias. |
+| 28.8–35 | Dueto de parpadeos con campanitas. | LEO: ¿Y si brillan juntas? |
+| 36.6 | Llega un enjambre de luciérnagas. | ¡Wow! / LEO: ¡Trajo a toda su familia! |
+| 40–42 | Las luciérnagas se posan en el pelo de Leo. | LEO: ¡Parezco arbolito de Navidad! |
+| 44.7 | Una se posa en la nariz de Michi. | MICHI: ¿Miau? |
+| 47–52.5 | Tarjeta final (siguiente: «El papalote de noche»). | |
+
+---
+
+# GUION 11 — «El papalote de noche» (52.6 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Leo sube a la azotea con un papalote con carita. | LEO: ¡Lumi! ¡Hoy sí hace viento! / ¡Mira! ¡Hice un papalote! |
+| 5–7 | Lo lanza y cae. | ¡PLAF! / LEO: Ay... no sube. |
+| 8.5–15.6 | Lumi lo levanta y surfea el viento. | LUMI: ¡Pip! (¡Yo lo subo!) / ¡Wiii! / LEO: ¡Lumi está surfeando el viento! |
+| 18.3 | Una ráfaga enreda a Lumi en la antena. | ¡WUUUSH! / LUMI: ¡Pi-pi-pip! (¡Me enredé!) |
+| 23.6–24.2 | Leo jala el hilo. | LEO: ¡Aguanta! ¡Te bajo! / ¡Uuuf! |
+| 26.4–29.4 | Michi corre, trepa y la libera. | MICHI: ¡Miau! / ¡ZAS! |
+| 30.8 | Michi se queda atorado arriba. | MICHI: ¿Miau...? / LEO: ¡Ahora Michi está atorado! |
+| 33.8–40.3 | Lumi baja a Michi en el papalote. | LUMI: ¡Pip! (¡Súbete, Michi!) / LEO: ¡Michi voló en papalote! / MICHI: ¡Miau! |
+| 42.4–47 | El papalote vuela alto con Lumi como luz de cola. | LEO: ¡Un papalote con estrella! |
+| 47.2–52.6 | Tarjeta final (siguiente: «El cometa»). | |
+
+---
+
+# GUION 12 — «El cometa» (52.5 s)
+Personaje nuevo: **Zum**, primo cometa de Lumi (azul, con cola; voz aguda «¡Fiu!»).
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0–2.7 | Algo cruza el cielo a toda velocidad. | ¡ZUUUM! / LEO: ¿Qué fue eso? |
+| 5 | Zum frena junto a la azotea. | ¡IIIIIC! / ZUM: ¡Fiu! (¡Hola, prima Lumi!) |
+| 7.8–9.8 | Abrazo dando vueltas. | LUMI: ¡Pi-pip! (¡Primo Zum!) / LEO: ¿Tienes un primo cometa? |
+| 11.9–17.3 | Reto; Leo da la salida con bandera de cuadros. | ZUM: ¡Fiu-fiu! (¡Te echo una carrera!) / LUMI: ¡Pip! (¡Va!) / LEO: En sus marcas... listos... ¡Fuera! / ¡FUUM! |
+| 17.5–22 | Carrera alrededor de la luna. Lumi frena en la meta. | — |
+| 22.9 | Zum no frena y choca con el tinaco; Michi pega un brinco. | ¡CLONG! / LEO: ¡Gana Lumi! |
+| 25–27.2 | | ZUM: Fiu... (No sé frenar...) / LEO: ¡Ganó la que sabe parar! |
+| 29.4–36.3 | Despedida. | ZUM: ¡Fiu! (¡Me tengo que ir!) / LUMI: Pip... (¿Cuándo vuelves?) / ZUM: ¡Fiu! (¡En cien años!) / LEO: ¡¿CIEN AÑOS?! / ZUM: ¡Fiu-fiu! (¡Es broma! ¡El próximo invierno!) |
+| 38.9 | Zum se va dejando brillantina. | LEO: ¡Adiós, Zum! |
+| 41.2–44.3 | Lumi presume que ya frena… justo en la nariz de Leo, que se cae sentado. | LUMI: ¡Pip! (¡Mira, ya sé frenar!) / ¡IIIC! / LEO: ¡Uy! ¡Demasiado cerca! |
+| 47–52.5 | Tarjeta final (siguiente: «Lumi se resfría»). | |
+
+---
+
 # PLAN DE TEMPORADA: 20 EPISODIOS
 La serie cierra en el episodio 20, el **27 de diciembre de 2026**. Las fechas y premisas de abajo son una guía: cada lote puede cambiar los detalles siempre que no repita chistes y que el arco se mantenga.
 

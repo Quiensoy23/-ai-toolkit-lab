@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leo y Lumi · Ep. 12</title></head>
+<body><script src="engine.js"></script><script>
+// EPISODIO 12 — El cometa
+const LX=330,LS=1.6,HOME=[560,GY-480],ZHOME=[790,GY-520],FINISH=[480,GY-430],HIT=[826,GY-236],CAT=[895,GY-330],NOSE=[LX+100,GY-282];
+const ZT=[120,190,255];
+// carrera: ruta en el mundo, alrededor de la luna (cámara abierta)
+const RL=[HOME,[900,620],[1180,120],[1100,-330],[853,-440],[560,-300],[420,80],[470,520],FINISH];
+const RZ=[ZHOME,[900,620],[1180,120],[1100,-330],[853,-440],[560,-300],[420,80],[470,520],[700,980],HIT];
+function cr(P,u){const n=P.length-1,f=clamp(u,0,1)*n,i=min(n-1,f|0),k=f-i,p0=P[max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[min(n,i+2)];
+ return[0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*k+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*k*k+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*k*k*k))}
+const lumiRaceU=t=>{const k=seg(t,17.4,22.6);return k<.875?k:.875+.125*(1-(1-(k-.875)/.125)**2)};
+function lumiPos(t){const bob=sin(t*2.1)*10;
+ if(t<2){const k=ease(seg(t,.4,2));return[lerp(1180,HOME[0],k),lerp(500,HOME[1],k)-120*sin(PI*k)]}
+ if(t>=8&&t<9.2){const a=TAU*ease(seg(t,8,9.2)),m=[(HOME[0]+ZHOME[0])/2,(HOME[1]+ZHOME[1])/2];return[m[0]-cos(a)*115,m[1]-sin(a)*60]}
+ if(t<17.4)return[HOME[0],HOME[1]+bob];
+ if(t<22.6)return cr(RL,lumiRaceU(t));
+ if(t<29.4)return[FINISH[0],FINISH[1]+bob*.6];
+ if(t<30.2){const k=ease(seg(t,29.4,30.2));return[lerp(FINISH[0],HOME[0],k),lerp(FINISH[1],HOME[1],k)]}
+ if(t<42.2)return[HOME[0],HOME[1]+bob];
+ if(t<42.9){const a=PI/2-TAU*ease(seg(t,42.2,42.9));return[HOME[0]+cos(a)*150,HOME[1]-150+sin(a)*150]}
+ if(t<43.3){const k=1-(1-seg(t,42.9,43.3))**3;return[lerp(HOME[0],NOSE[0],k),lerp(HOME[1],NOSE[1],k)]}
+ return[NOSE[0]+(t<43.6?sin(t*60)*4:0),NOSE[1]+sin(t*2.4)*4]}
+function zumPos(t){const bob=sin(t*2.4+1)*12;
+ if(t<2.6)return[1600,300];
+ if(t<3.3){const k=seg(t,2.6,3.3);return[lerp(1400,-400,k),lerp(600,760,k)]}
+ if(t<4.6)return[-500,700];
+ if(t<5.4){const k=1-(1-seg(t,4.6,5.4))**3;return[lerp(-300,ZHOME[0],k),lerp(780,ZHOME[1],k)]}
+ if(t>=8&&t<9.2){const a=TAU*ease(seg(t,8,9.2)),m=[(HOME[0]+ZHOME[0])/2,(HOME[1]+ZHOME[1])/2];return[m[0]+cos(a)*115,m[1]+sin(a)*60]}
+ if(t<17.4)return[ZHOME[0],ZHOME[1]+bob];
+ if(t<22){const u=seg(t,17.4,22)*8/9;return cr(RZ,u)}
+ if(t<22.9){const u=8/9+seg(t,22,22.9)/9;return cr(RZ,u)}
+ if(t<29.4)return[HIT[0],HIT[1]];
+ if(t<30.2){const k=ease(seg(t,29.4,30.2));return[lerp(HIT[0],ZHOME[0],k),lerp(HIT[1],ZHOME[1],k)-60*sin(PI*k)]}
+ if(t<39.4)return[ZHOME[0]+(t>=36.3&&t<38.4?sin(t*14)*6:0),ZHOME[1]+bob];
+ if(t<40.6){const k=seg(t,39.4,40.6)**1.6;return[lerp(ZHOME[0],1500,k),lerp(ZHOME[1],-300,k)]}
+ return[1600,-400]}
+function ztail(P,a){x.save();x.globalCompositeOperation='lighter';P.forEach((p,i)=>{const k=i/P.length;glow(p[0],p[1],(18+70*k),ZT,a*k*.6);glow(p[0],p[1],(6+20*k),[230,245,255],a*k*.5)});x.restore()}
+function flag(h,ang){x.save();x.translate(h[0],h[1]);x.rotate(ang);x.strokeStyle='#d8d0e8';x.lineWidth=5;x.beginPath();x.moveTo(0,10);x.lineTo(0,-110);x.stroke();
+ for(let i=0;i<4;i++)for(let j=0;j<3;j++){x.fillStyle=(i+j)%2?'#1a1530':'#fff';x.fillRect(2+i*15,-110+j*14+sin(i*.9+performance.now()*0)*2,15,14)}x.strokeStyle=OUT;x.lineWidth=2;x.strokeRect(2,-110,60,42);x.restore()}
+const PZ=[[0,'idle'],[3.6,'startle'],[4.4,'idle'],[9.8,'think'],[11.4,'idle'],[15.2,'point'],[17.2,'give'],[18,'idle'],[23.2,'jump'],[24,'idle'],[27.2,'point'],[28.6,'idle'],[34.9,'startle'],[35.8,'idle'],[38.9,'wave'],[40.6,'idle'],[43.35,'sit']];
+const EX=[[0,'happy'],[2.7,'surprised'],[5,'surprised'],[7.8,'joy'],[9.8,'curious'],[12,'surprised'],[14.1,'joy'],[15.2,'determined'],[17.3,'joy'],[19,'surprised'],[22.6,'joy'],[23.2,'laugh'],[25,'worried'],[27.2,'happy'],[29.4,'surprised'],[31.3,'sad'],[34.9,'shock'],[36.3,'laugh'],[38.9,'happy'],[41.4,'curious'],[43.3,'shock'],[44.4,'laugh']];
+const LEX=[[0,'happy'],[2.7,'surprised'],[5.8,'surprised'],[7.8,'laugh'],[9.4,'happy'],[12,'determined'],[22.6,'laugh'],[25,'worried'],[27.2,'happy'],[29.4,'surprised'],[31.3,'sad'],[33.2,'surprised'],[36.3,'laugh'],[38.9,'happy'],[41.4,'determined'],[43.3,'wink'],[44.4,'laugh']];
+const ZEX=[[0,'happy'],[4.6,'determined'],[5.8,'happy'],[7.8,'laugh'],[11.9,'wink'],[17.4,'determined'],[22.9,'dizzy'],[29.4,'happy'],[33.2,'wink'],[34.9,'laugh'],[38.9,'happy']];
+
+var EP_={num:12,title:'El cometa',END:52.5,endAt:47,poster:20,next:'«Lumi se resfría»',
+ ask:'¡Nos vemos mañana en la azotea!',
+ subY:t=>t>=17.6&&t<22.4?1760:1545,
+ lines:[[3.6,'LEO','¿Qué fue eso?',{d:1.2}],[5.8,'ZUM','¡Fiu! (¡Hola, prima Lumi!)',{d:1.9}],[7.8,'LUMI','¡Pi-pip! (¡Primo Zum!)',{d:1.6}],[9.8,'LEO','¿Tienes un primo cometa?',{d:1.9}],
+  [11.9,'ZUM','¡Fiu-fiu! (¡Te echo una carrera!)',{d:2.1}],[14.1,'LUMI','¡Pip! (¡Va!)',{d:1.1}],[15.3,'LEO','En sus marcas... listos...',{d:1.9}],[17.3,'LEO','¡Fuera!',{d:.9}],
+  [23.3,'LEO','¡Gana Lumi!',{d:1.5}],[25,'ZUM','Fiu... (No sé frenar...)',{d:2}],[27.2,'LEO','¡Ganó la que sabe parar!',{d:2}],
+  [29.4,'ZUM','¡Fiu! (¡Me tengo que ir!)',{d:1.8}],[31.3,'LUMI','Pip... (¿Cuándo vuelves?)',{d:1.8}],[33.2,'ZUM','¡Fiu! (¡En cien años!)',{d:1.6}],[34.9,'LEO','¡¿CIEN AÑOS?!',{d:1.3}],
+  [36.3,'ZUM','¡Fiu-fiu! (¡Es broma! ¡El próximo invierno!)',{d:2.4}],[38.9,'LEO','¡Adiós, Zum!',{d:1.4}],[41.2,'LUMI','¡Pip! (¡Mira, ya sé frenar!)',{d:1.8}],[44.3,'LEO','¡Uy! ¡Demasiado cerca!',{d:2}]],
+ scene(t){
+  const [cx,cy,cz]=keys(t,[[0,580,1000,1.2],[2.4,580,1000,1.2],[3.4,600,1100,1.3],[17.2,600,1100,1.3],[18.3,560,520,.8],[21.3,560,520,.8],[22.4,600,1100,1.3],[41.8,600,1100,1.3],[42.4,520,1150,1.45]]);
+  const sh=shake(t,22.9,.5,14);CAM={x:cx,y:cy,z:cz,sx:sh[0],sy:sh[1]};
+  drawSky(t,{stars:.45,moon:1});setCam(CAM);drawCity(t,()=>.3);drawRoof(t,{lights:1});
+  const lp=lumiPos(t),zp=zumPos(t);
+  // Michi
+  const jk=t>=22.9&&t<23.7?sin(PI*seg(t,22.9,23.7)):0;
+  drawCat(CAT[0],CAT[1]-90*jk,{s:1.25*(1+.08*jk),face:1},t);catEyes(CAT[0],CAT[1]-90*jk,{s:1.25*(1+.08*jk),face:1,lx:t>=40&&t<45?-.6:-1.4,glowA:.7+jk},t);
+  // Leo
+  let pose=poseTrack(t,PZ,t*4,.25);if(t>=23.2&&t<24)pose.dy-=55*sin(PI*seg(t,23.2,24));
+  const tgt=t>=22.8&&t<30.2?zp:t>=29.4&&t<40.6?zp:lp,ldx=tgt[0]-LX,ldy=tgt[1]-(GY-270),ln=Math.hypot(ldx,ldy);
+  const lo={s:LS,expr:pick(t,EX),look:[ldx/ln,ldy/ln],mouth:mouthOf('LEO',t),blush:t>=43.3&&t<46,wind:.15+(t>=43.2&&t<43.7?.8:0)};
+  drawLeo(LX,GY,pose,lo,t);
+  if(t>=15&&t<24){const h=leoPts(LX,GY,pose,lo).hand,ang=t<17.2?-.1+sin(t*3)*.05:t<17.6?lerp(-.1,1.3,ease(seg(t,17.2,17.6))):1.3-1.4*ease(seg(t,22.6,23.2));flag(h,ang)}
+  // Zum
+  if(zp[0]>-450&&zp[0]<1550){const P=[];for(let i=24;i>=1;i--){const q=zumPos(t-i*.03);P.push(q)}const mv=Math.hypot(zp[0]-P[P.length-1][0],zp[1]-P[P.length-1][1]);
+   if(mv>4)ztail(P,1);else{const T=[];for(let i=12;i>=1;i--)T.push([zp[0]+i*14+sin(t*9+i)*4,zp[1]-i*7+cos(t*7+i)*4]);ztail(T,.9)}
+   const crash=t>=22.9&&t<29.4;drawLumi(zp[0],zp[1],{s:1.05,pow:1,tint:ZT,tintK:.85,expr:pick(t,ZEX),look:[(lp[0]-zp[0])>0?1:-1,.1],mouth:mouthOf('ZUM',t),rot:crash?-.4+sin(t*2)*.1:0,sq:t>=22.9&&t<23.2?.7:1},t);
+   if(crash){screenSpace();const s=toScreen(zp[0],zp[1]-80);x.font=`900 34px ${FONT}`;x.textAlign='center';x.fillStyle='#bfe4ff';for(let i=0;i<3;i++){const a=t*5+i*TAU/3;x.fillText('★',s[0]+cos(a)*40,s[1]+sin(a)*12)}setCam(CAM)}}
+  // brillitos que deja Zum al irse
+  if(t>=39.6&&t<46.5){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<40;i++){const t0=39.6+hash(i)*1,k=t-t0;if(k<0)continue;const q=zumPos(t0),px=q[0]+sin(k*2+i)*30,py=q[1]+k*130;if(py>GY)continue;glow(px,py,16,ZT,.7*abs(sin(k*4+i)));glow(px,py,4,[255,255,255],.9)}x.restore()}
+  // Lumi
+  if(t>=.4&&t<2){const P=[];for(let i=0;i<14;i++){const tt=t-i*.04;if(tt<.4)break;P.unshift(lumiPos(tt))}trail(P,1.3,1)}
+  if((t>=17.4&&t<22.7)||(t>=42.2&&t<43.4)){const P=[];for(let i=0;i<20;i++)P.unshift(lumiPos(t-i*.03));trail(P,1.3,1)}
+  drawLumi(lp[0],lp[1],{s:1.25,pow:1,expr:pick(t,LEX),look:[(zp[0]-lp[0])>0?1:-1,.1],mouth:mouthOf('LUMI',t),sq:t>=43.3&&t<43.55?.75:1},t);
+  // chispas de frenado
+  const sparks=(p,t0,dir)=>{const k=seg(t,t0,t0+.5);if(k<=0||k>=1)return;x.save();x.globalCompositeOperation='lighter';for(let i=0;i<10;i++){const a=dir+(hash(i)-.5)*1.4,r=k*120*(.5+hash(i*3));glow(p[0]+cos(a)*r,p[1]+sin(a)*r,10,[255,230,150],.9*(1-k))}x.restore()};
+  sparks(ZHOME,5.1,PI);sparks(FINISH,22.4,-PI*.7);sparks(NOSE,43.2,PI);
+  screenSpace();const sp=toScreen(lp[0],lp[1]);darkness(sp[0],sp[1],1150*CAM.z/1.45,.3);
+  fxText('¡ZUUUM!',540,560,t,2.7,1,{size:100,col:'#bfe4ff'});
+  const zs=toScreen(ZHOME[0],ZHOME[1]);fxText('¡IIIIIC!',zs[0]-60,zs[1]-150,t,5,.9,{size:74,col:'#fff'});
+  fxText('¡FUUM!',540,1080,t,17.5,.8,{size:90,col:'#ffe14a'});
+  const hs=toScreen(HIT[0],HIT[1]);fxText('¡CLONG!',hs[0]-190,hs[1]-60,t,22.9,1.1,{size:96,col:'#ffe14a'});
+  const ns=toScreen(NOSE[0],NOSE[1]);fxText('¡IIIC!',ns[0]+190,ns[1]-210,t,43.25,.9,{size:74,col:'#fff'});
+ },
+ score(K){const{add,chord,jingle,groove,pads}=K;
+  jingle(0,.045);add(.4,1.4,(w,d)=>S.zip(w,1.2));add(2,.6,w=>S.sparkle(w,.05));
+  add(2.6,.8,(w,d)=>S.meteor(w,.8,.08));add(2.6,.8,(w,d)=>S.whoosh(w,.7,.4));add(4.6,.8,(w,d)=>S.whoosh(w,.7,.35));add(5,.6,(w,d)=>S.tsss(w,.5,.14));
+  pads(5.8,1.9,[[60,64,67,71],[65,69,72,76]],.028);add(7.8,.4,w=>S.pop(w));add(8,1.2,(w,d)=>S.shimmer(w,d,.04));
+  pads(9.8,2,[[57,60,64,67]],.026);add(11.9,.6,w=>S.sparkle(w,.05));add(14.1,.4,w=>S.pop(w));
+  [15.3,16,16.7].forEach((tt,i)=>add(tt,.3,w=>I.bell([67,67,79][i],w,.06)));add(17.3,.5,w=>I.bell(84,w,.07));
+  add(17.4,.8,(w,d)=>S.whoosh(w,.7,.45));add(17.45,.5,w=>S.fump(w));
+  groove(17.4,22.6,138,[[62,66,69],[67,71,74],[64,67,71],[69,73,76]],{kick:.32,clap:.12,hat:.06,uke:.05,bass:.13});
+  add(18.6,1.4,(w,d)=>S.meteor(w,1.2,.05));add(20.4,1.4,(w,d)=>S.meteor(w,1.2,.05));add(21.6,1,(w,d)=>S.slideDown(w,.9));
+  add(22.4,.5,(w,d)=>S.tsss(w,.45,.12));add(22.5,1.2,w=>S.tada(w));add(22.9,.4,w=>S.thud(w));add(22.9,1.2,w=>I.bell(45,w,.12));add(22.95,1,w=>I.bell(52,w,.06));add(23,.8,w=>S.meow(w,1100,.11));
+  pads(25,2,[[50,53,57,60]],.028);add(25,1,w=>S.down(w));add(27.2,1.2,w=>S.tada(w));
+  pads(29.4,2,[[57,60,64,67],[53,57,60,64]],.03);pads(33.2,1.7,[[55,59,62,65]],.03);add(34.9,.6,w=>S.boing(w));add(35.2,.6,w=>S.boing(w));
+  groove(36.3,38.8,120,[[60,64,67],[65,69,72]],{drums:false,uke:.05,bass:.11});add(36.4,1.2,(w,d)=>{for(let i=0;i<5;i++)S.twinkle(w+i*.2,i)});
+  add(39.4,1.2,(w,d)=>S.meteor(w,1.1,.07));add(39.6,4,(w,d)=>S.shimmer(w,d,.035));pads(39.6,2.2,[[60,64,67,72],[65,69,72,77]],.03);
+  add(42.2,1,(w,d)=>S.whoosh(w,.9,.3));add(43.2,.4,(w,d)=>S.tsss(w,.35,.14));add(43.4,.3,w=>S.thud(w));
+  groove(44.3,47,120,[[60,64,67],[65,69,72]],{kick:.3,uke:.05,clap:.11});add(44.3,1.2,w=>S.tada(w));
+  jingle(47.2,.06);pads(47,2,[[48,55,60,64],[53,57,60,65],[55,59,62,67]],.028);
+ }};
+boot(EP_);
+</script></body></html>

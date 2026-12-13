@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leo y Lumi · Ep. 10</title></head>
+<body><script src="engine.js"></script><script>
+// EPISODIO 10 — La luciérnaga
+const LX=330,LS=1.6,HOME=[600,GY-470],CAT=[895,GY-330],CATF=[760,GY],NEAR=[505,GY-440],SULK=[780,GY-372],BEHIND=[652,GY-488];
+const FC=[190,255,90];
+// parpadeos: luciérnaga (F) y Lumi (L)
+const BF=[4.7,5,5.3,30.4,31.2,32,32.8,33.5,34.1,34.6,35.05,35.9],BL=[8.6,8.9,9.2,30.8,31.6,32.4,33.15,33.8,34.35,34.85,35.3,35.9];
+const pulse=(t,B,d=.28)=>{let m=0;for(const b of B)if(t>=b&&t<b+d)m=max(m,sin(PI*(t-b)/d));return m};
+function ffPos(t){const w=[sin(t*5.3)*8,sin(t*7.1)*6];let p;
+ if(t<2.2)p=[60,GY-70];else if(t<4.4){const k=ease(seg(t,2.2,4.4));p=[lerp(60,NEAR[0],k),lerp(GY-70,NEAR[1],k)-80*sin(PI*k)]}
+ else if(t>=9.6&&t<11){const a=PI+TAU*ease(seg(t,9.6,11));p=[HOME[0]+cos(a)*95,HOME[1]+sin(a)*70]}
+ else if(t>=11.2&&t<12.8){const a=PI/2+TAU*seg(t,11.2,12.8);p=[430+cos(a)*75,GY-520+sin(a)*75]}
+ else if(t<15)p=NEAR.slice();
+ else if(t<21.4){const k=ease(seg(t,15,15.8));p=[lerp(NEAR[0],SULK[0],k),lerp(NEAR[1],SULK[1],k)-40*sin(PI*k)];if(t>15.8)return[SULK[0],SULK[1]-6]}
+ else if(t<24.6){const k=ease(seg(t,21.4,21.8));p=[lerp(SULK[0],BEHIND[0],k),lerp(SULK[1],BEHIND[1],k)-90*sin(PI*k)]}
+ else if(t<41){const k=ease(seg(t,24.6,25.1));p=[lerp(BEHIND[0],NEAR[0],k),lerp(BEHIND[1],NEAR[1],k)]}
+ else{const k=ease(seg(t,41,41.8)),h=[LX+8,GY-342];p=[lerp(NEAR[0],h[0],k),lerp(NEAR[1],h[1],k)];if(t>41.8)return h}
+ return[p[0]+w[0],p[1]+w[1]]}
+function firefly(px,py,ga,dir,t,s=1,eyes=true){x.save();x.translate(px,py);x.scale(s*dir,s);
+ x.save();x.globalCompositeOperation='lighter';glow(10,4,30+60*ga,FC,.25+.6*ga);x.restore();
+ const fl=abs(sin(t*38));x.fillStyle='rgba(220,235,255,.55)';x.beginPath();x.ellipse(-2,-10,12,5+4*fl,-.5,0,TAU);x.fill();x.beginPath();x.ellipse(4,-10,11,4+4*fl,.4,0,TAU);x.fill();
+ x.fillStyle='#2a2340';x.strokeStyle=OUT;x.lineWidth=2;oval(0,0,12,8);x.fill();x.stroke();oval(-12,-2,7,7);x.fill();x.stroke();
+ x.fillStyle=rgb(mixc([120,140,60],FC,.3+.7*ga));oval(10,3,8,7);x.fill();
+ if(eyes){x.fillStyle='#fff';oval(-14,-3,2.6,2.6);x.fill()}
+ x.strokeStyle='#2a2340';x.lineWidth=1.6;x.beginPath();x.moveTo(-15,-7);x.quadraticCurveTo(-20,-16,-16,-20);x.stroke();x.restore()}
+function lumiPos(t){const bob=sin(t*2.1)*10;
+ if(t<2){const k=ease(seg(t,.4,2));return[lerp(1180,HOME[0],k),lerp(500,HOME[1],k)-120*sin(PI*k)]}
+ if(t>=13&&t<14.8){const a=PI/2+TAU*ease(seg(t,13,14.8));return[HOME[0]+cos(a)*190,HOME[1]-190+sin(a)*190]}
+ return[HOME[0],HOME[1]+bob]}
+function catPos(t){if(t<21.4)return[CAT[0]+(t>=19.6&&t<21.4?sin(t*30)*2:0),CAT[1]+(t>=19.6&&t<21.4?6:0)];
+ if(t<22){const k=seg(t,21.4,22);return[lerp(CAT[0],SULK[0]+10,k),lerp(CAT[1],SULK[1]+40,k)-110*sin(PI*k)]}
+ if(t<22.3){const k=seg(t,22,22.3);return[lerp(SULK[0]+10,CATF[0],k),lerp(SULK[1]+40,CATF[1],k*k)]}
+ if(t<23.4)return[CATF[0]-50*seg(t,22.3,22.8),CATF[1]];
+ if(t<24.2){const k=seg(t,23.4,24.2);return[lerp(CATF[0]-50,CAT[0],k),lerp(CATF[1],CAT[1],k)-140*sin(PI*k)]}
+ return CAT.slice()}
+const SW=[...Array(36)].map((_,i)=>({s:[hash(i+3)*1300-150,GY+40-hash(i*3+1)*60],a:[hash(i*5+2)*900+120,GY-280-hash(i*7+5)*700],t0:36.2+hash(i*9+4)*1.4,ph:hash(i*13)*TAU}));
+const PZ=[[0,'idle'],[.3,'wave'],[1.8,'idle'],[2.6,'point'],[3.8,'idle'],[16.8,'think'],[18.4,'idle'],[22.2,'startle'],[23,'idle'],[28.8,'point'],[30,'idle'],[38.6,'jump'],[39.3,'idle'],[42,'point'],[43.4,'idle']];
+const EX=[[0,'happy'],[2.6,'joy'],[4.6,'curious'],[6.4,'happy'],[9.6,'laugh'],[13,'surprised'],[15,'worried'],[19,'surprised'],[21.4,'shock'],[23,'happy'],[29,'joy'],[30.4,'happy'],[36.2,'surprised'],[38.6,'joy'],[41,'surprised'],[42,'laugh']];
+const LEX=[[0,'happy'],[4.8,'surprised'],[6.4,'happy'],[9.6,'laugh'],[13,'determined'],[15,'happy'],[15.6,'worried'],[21.4,'surprised'],[22.2,'determined'],[23.4,'happy'],[30.4,'happy'],[35.9,'laugh'],[36.2,'surprised'],[38.6,'laugh'],[44.6,'wink']];
+
+var EP_={num:10,title:'La luciérnaga',END:52.5,endAt:47,poster:35.9,next:'«El papalote de noche»',
+ ask:'¡Nos vemos mañana en la azotea!',
+ lines:[[2.6,'LEO','¡Mira, Lumi! ¡Una luciérnaga!',{d:1.9}],[5.6,'LUMI','¿Pip?',{d:.9}],[6.6,'LEO','Cree que eres una luciérnaga gigante.',{d:2.2}],
+  [15.9,'LUMI','¿Pi-pip? (¿Qué le pasa?)',{d:1.4}],[17.4,'LEO','¡Uy! Se puso celosa.',{d:1.7}],[22.3,'MICHI','¡MIAU!',{d:.9}],
+  [25.1,'LUMI','¡Pip! (¡Ya pasó!)',{d:1.5}],[26.8,'LEO','Te está dando las gracias.',{d:1.8}],[28.8,'LEO','¿Y si brillan juntas?',{d:1.5}],
+  [38.6,'LEO','¡Trajo a toda su familia!',{d:2}],[42,'LEO','¡Parezco arbolito de Navidad!',{d:2.2}],[44.7,'MICHI','¿Miau?',{d:1}]],
+ scene(t){
+  const [cx,cy,cz]=keys(t,[[0,600,1000,1.2],[2.4,600,1000,1.2],[3.4,600,1130,1.4],[12.6,600,1130,1.4],[13.2,600,1070,1.25],[14.8,600,1070,1.25],[15.4,600,1130,1.4],[35.8,600,1130,1.4],[36.6,600,1060,1.2],[40.6,600,1060,1.2],[41.4,560,1150,1.45],[43.8,560,1150,1.45],[44.4,640,1100,1.3]]);
+  CAM={x:cx,y:cy,z:cz,sx:0,sy:0};
+  drawSky(t,{stars:.4,moon:1});setCam(CAM);drawCity(t,()=>.3);drawRoof(t,{lights:1});
+  const lp=lumiPos(t),fp=ffPos(t);
+  // Michi
+  const cp=catPos(t),dazed=t>=22.3&&t<23.4;
+  drawCat(cp[0],cp[1],{s:1.25,face:1},t);catEyes(cp[0],cp[1],{s:1.25,face:1,lx:t>=44.6?-2.4:t>=15.8&&t<21.4?-1:-1.4,glowA:.7,closed:dazed||(t>=22.2&&t<22.3)},t);
+  if(dazed){screenSpace();const s=toScreen(cp[0]-18,cp[1]-110);x.font=`900 34px ${FONT}`;x.textAlign='center';x.fillStyle='#ffe14a';for(let i=0;i<3;i++){const a=t*5+i*TAU/3;x.fillText('★',s[0]+cos(a)*36,s[1]+sin(a)*12)}setCam(CAM)}
+  // Leo
+  let pose=poseTrack(t,PZ,t*4,.25);if(t>=38.6&&t<39.3)pose.dy-=55*sin(PI*seg(t,38.6,39.3));
+  const tgt=t>=15&&t<21.4?fp:t>=19&&t<24.2?cp:lp,ldx=tgt[0]-LX,ldy=tgt[1]-(GY-270),ln=Math.hypot(ldx,ldy);
+  const lo={s:LS,expr:pick(t,EX),look:t>=41&&t<43.6?[.2,-1]:[ldx/ln,ldy/ln],mouth:mouthOf('LEO',t),blush:t>=42&&t<45,wind:.15};
+  drawLeo(LX,GY,pose,lo,t);
+  // luciérnaga
+  const sulk=t>=15&&t<24.6,fga=sulk?.12:max(.35,pulse(t,BF)),fdir=t>=15&&t<15.8?-1:(lp[0]-fp[0])>0?-1:1;
+  const showT=t>=11.2&&t<12.8;if(showT){x.save();x.globalCompositeOperation='lighter';for(let i=1;i<16;i++){const q=ffPos(t-i*.04);glow(q[0]+18,q[1]+6,34-i,FC,.6*(1-i/16))}x.restore()}
+  if(t>=21.4&&t<24.6)firefly(fp[0],fp[1],fga,1,t,1.9);
+  // Lumi
+  if(t>=.4&&t<2){const P=[];for(let i=0;i<14;i++){const tt=t-i*.04;if(tt<.4)break;P.unshift(lumiPos(tt))}trail(P,1.3,1)}
+  if(t>=13&&t<14.9){const P=[];for(let i=0;i<22;i++)P.unshift(lumiPos(t-i*.035));trail(P,1.6,1)}
+  const flare=t>=22.2&&t<23.4?sin(PI*seg(t,22.2,23.4)):0,duet=t>=30.2&&t<36.2;
+  const gm=duet?.6+.9*pulse(t,BL):1+.9*pulse(t,BL.slice(0,3)),lpow=1+1.3*flare;
+  drawLumi(lp[0],lp[1],{s:1.3,pow:lpow,glowMul:gm,expr:pick(t,LEX),look:[(fp[0]-lp[0])>0?1:-1,.1],mouth:mouthOf('LUMI',t),rot:t>=13&&t<14.8?(t-13)*7:0},t);
+  if(!(t>=21.4&&t<24.6))firefly(fp[0],fp[1],t>=41.8?.5+.3*sin(t*3):fga,t>=41.8?1:fdir,t,t>=41.8?1.4:1.9,true);
+  // enjambre
+  if(t>=36.2){x.save();x.globalCompositeOperation='lighter';const hd=[LX+8,GY-300];
+   SW.forEach((f,i)=>{let k=ease(seg(t,f.t0,f.t0+1.6));if(k<=0)return;let p=[lerp(f.s[0],f.a[0],k)+sin(t*2+f.ph)*30,lerp(f.s[1],f.a[1],k)+cos(t*1.7+f.ph)*20];
+    if(i<12){const a=-PI*.95+i/11*PI*.9,h=[hd[0]+cos(a)*72,hd[1]-30+sin(a)*62],q=ease(seg(t,41+i*.05,41.9+i*.05));p=[lerp(p[0],h[0],q),lerp(p[1],h[1],q)]}
+    if(i===12){const q=ease(seg(t,43.8,44.5));p=[lerp(p[0],CAT[0]-28,q),lerp(p[1],CAT[1]-74,q)]}
+    const bl=.35+.65*abs(sin(t*2.3+f.ph*3));glow(p[0],p[1],48,FC,.6*bl);glow(p[0],p[1],12,[255,255,210],1*bl)});x.restore()}
+  screenSpace();const sp=toScreen(lp[0],lp[1]),fs=toScreen(fp[0],fp[1]);darkness(sp[0],sp[1],1150*CAM.z/1.45,.32);
+  fxText('¡Bzzz!',fs[0]-30,fs[1]-110,t,11.3,1.2,{size:62,col:'#c8ff7a'});
+  fxText('¡FIUUU!',sp[0],sp[1]-240,t,13.2,1.4,{size:86,col:'#ffe14a'});
+  fxText('hmpf',fs[0]-10,fs[1]-80,t,15.9,1.3,{size:52,col:'#c8ff7a'});
+  const cs=toScreen(cp[0],cp[1]-110);
+  fxText('...',toScreen(CAT[0],CAT[1]-120)[0]-30,toScreen(CAT[0],CAT[1]-120)[1]-40,t,19,1.4,{size:64,col:'#fff',rot:0});
+  if(t>=26.8&&t<28.6){x.font=`900 46px ${FONT}`;x.textAlign='center';for(let i=0;i<3;i++){const u=((t-26.8)*.7+i/3)%1;x.globalAlpha=sin(PI*u);x.fillStyle='#c8ff7a';x.fillText('♥',fs[0]+sin(i*2.1)*50,fs[1]-40-u*150)}x.globalAlpha=1}
+  fxText('¡Wow!',540,560,t,36.6,1.3,{size:96,col:'#c8ff7a'});
+ },
+ score(K){const{add,chord,jingle,groove,pads}=K;
+  jingle(0,.045);add(.4,1.4,(w,d)=>S.zip(w,1.2));add(2,.6,w=>S.sparkle(w,.05));add(0,47,(w,d)=>S.crickets(w,d));
+  add(2.2,2,(w,d)=>S.buzz(w,d));pads(2.6,2.2,[[60,64,67,71],[57,60,64,69]],.026);
+  BF.slice(0,3).forEach(b=>add(b,.4,w=>I.bell(91,w,.05)));BL.slice(0,3).forEach(b=>add(b,.5,w=>I.bell(79,w,.055)));
+  groove(9.6,11,120,[[60,64,67]],{kick:.25,uke:.05,clap:.1});
+  add(11.2,1.5,(w,d)=>S.buzz(w,d));add(11.3,1.4,(w,d)=>S.slideUp(w,1.2));add(13,1.8,(w,d)=>S.whoosh(w,d,.35));add(13.2,1.6,(w,d)=>S.shimmer(w,d,.04));
+  add(15,.8,w=>S.slideDown(w,.7));pads(15.6,2,[[50,53,57,60],[48,52,55,60]],.03);
+  add(19,1.6,(w,d)=>{for(let i=0;i<4;i++)S.click(w+i*.4)});add(21.4,.6,(w,d)=>S.whoosh(w,.5,.3));add(21.5,.6,w=>S.meow(w,1000,.11));add(22.3,.3,w=>S.thud(w));
+  add(22.2,1,w=>S.powerUp(w));add(22.3,1.2,(w,d)=>S.swell(w,d));add(23.4,.7,w=>S.boing(w));
+  pads(25,2,[[53,57,60,64],[55,59,62,67]],.028);add(26.8,.5,w=>S.heart(w));add(27.4,.5,w=>S.heart(w));add(28.8,.5,w=>S.pop(w));
+  BF.slice(3,11).forEach((b,i)=>add(b,.4,w=>I.bell([88,91,93,91,95,93,96,98][i],w,.05)));BL.slice(3,11).forEach((b,i)=>add(b,.5,w=>I.bell([76,79,81,79,83,81,84,86][i],w,.05)));
+  groove(30.2,35.9,112,[[60,64,67],[65,69,72],[57,60,64],[67,71,74]],{drums:false,uke:.045,bass:.11});add(35.9,1.3,w=>S.tada(w));add(35.9,.6,w=>I.bell(100,w,.05));
+  add(36.2,2.4,(w,d)=>S.shimmer(w,d,.04));for(let i=0;i<10;i++)add(36.4+i*.2,.3,w=>S.twinkle(w,i%5));
+  groove(38.4,44,120,[[60,64,67],[65,69,72],[67,71,74],[60,64,67]],{kick:.3,uke:.05,clap:.11,bass:.12});
+  add(41,1,w=>S.sparkle(w,.06));add(42,1.2,w=>S.tada(w));add(44.6,.8,w=>S.meow(w,760,.09));add(44,.6,w=>S.buzz(w,d));
+  jingle(47.2,.06);pads(47,2,[[48,55,60,64],[53,57,60,65],[55,59,62,67]],.028);
+ }};
+boot(EP_);
+</script></body></html>

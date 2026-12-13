@@ -98,11 +98,41 @@
       "revision": "ca4de6d7",
       "videoId": "Luxtj8M3MBE",
       "estado": "programado"
+    },
+    {
+      "n": 10,
+      "titulo": "La luciérnaga",
+      "youtube_titulo": "¡Una luciérnaga quiere brillar como ella! | Leo y Lumi #10",
+      "fecha": "2026-12-17",
+      "postId": "7a3b1cab-ec67-4e06-b77a-434822702589",
+      "revision": "a94957cb",
+      "videoId": null,
+      "estado": "borrador"
+    },
+    {
+      "n": 11,
+      "titulo": "El papalote de noche",
+      "youtube_titulo": "¡Su estrella se enredó en el papalote! | Leo y Lumi #11",
+      "fecha": "2026-12-18",
+      "postId": "479c62ef-0c6e-4b66-9f9f-b8cac613cd08",
+      "revision": "088b0001",
+      "videoId": null,
+      "estado": "borrador"
+    },
+    {
+      "n": 12,
+      "titulo": "El cometa",
+      "youtube_titulo": "¡Una carrera contra un cometa! | Leo y Lumi #12",
+      "fecha": "2026-12-19",
+      "postId": "041245f2-17ac-4c5e-8605-80b99527c0cd",
+      "revision": "f905b9f1",
+      "videoId": null,
+      "estado": "borrador"
     }
   ],
   "pagina_entrega": {
     "slug": "9c21f9cb-83ec-420f-84d8-41442922fc06",
     "url": "https://claude.ai/artifact/LHEhQksrZyRe11yaJZDDMF",
-    "version": "1796931301-b705"
+    "version": "1797190235-14d1"
   }
 }
