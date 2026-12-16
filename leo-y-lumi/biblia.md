@@ -297,6 +297,68 @@ Personaje nuevo: **Zum**, primo cometa de Lumi (azul, con cola; voz aguda «¡Fi
 
 ---
 
+# GUION 13 — «Lumi se resfría» (52.5 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Lumi baja del cielo tambaleándose, gris y parpadeando, y aterriza en el piso. | ¡pof! |
+| 2.4 | Leo se sorprende. | LEO: ¿Lumi? ¡Estás apagadita! / LUMI: Pi... (Me siento rara...) |
+| 6.4 | A Lumi le pica la nariz; Leo se pone sus lentes de sol por si acaso. | LUMI: ¿A... aaa...? / LEO: ¡Uy! ¡Mis lentes! |
+| 8.8 | Estornudo diminuto: tres chispitas grises caen. Grillos. | achís / LEO: ¿Eso fue todo? |
+| 11.8 | Leo la toca y Lumi tiembla. | brrr / LEO: ¡Estás helada! ¡Tienes resfriado! / LUMI: Pip... (No puedo brillar...) |
+| 16.6–19.4 | Leo sale corriendo; Lumi se queda sola. | LEO: ¡Espérame! ¡Ya vuelvo! / snif |
+| 19.6–21.3 | Leo regresa con una cobija enorme y se la avienta encima. | ¡FLOP! |
+| 22 | El bulto de cobija camina de un lado a otro. | LUMI: ¿Pip? (¿Quién apagó la noche?) |
+| 24–26 | Leo la destapa: Lumi queda envuelta. | LEO: ¡Ups! ¡Ja, ja! / ¡Listo! Un taquito de estrella. |
+| 27.6–29.4 | Leo le pone un gorrito tejido; Lumi brilla un poquito más. | LEO: ¡Y un gorrito! / LUMI: ¡Pip! (¡Calientito!) |
+| 31–32 | Michi baja del tanque y se acurruca junto a ella, ronroneando. | LEO: Michi te presta su calorcito. |
+| 34.2–40.6 | Leo se sienta y canta una canción de cuna; todos se quedan dormidos. | LEO: Y ahora... una canción. / ♪ Duerme ya, lucecita ♪ / ♪ Mañana vuelves a brillar ♪ |
+| 42 | Lumi despierta brillando con todas sus fuerzas. | ¡TIN! / LUMI: ¡Pip-pip! (¡Ya me curé!) |
+| 44.4–46 | Leo ronca; Lumi lo tapa con la cobija y se queda a su lado como lamparita. | LUMI: Pi-pi-pip... (Ahora te cuido yo.) |
+| 47–52.5 | Tarjeta final (siguiente: «La carta al cielo»). | |
+
+---
+
+# GUION 14 — «La carta al cielo» (52.5 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Leo, sentado, escribe con lápiz; Lumi se asoma. | scritch / LUMI: ¿Pip? (¿Qué escribes?) |
+| 4.2 | | LEO: Una carta para tu familia. |
+| 6–12.6 | La carta en pantalla se escribe mientras Leo la lee. | LEO: «Querida familia de Lumi:» / «Lumi es mi mejor amiga.» / «Brilla bonito... y ronca poquito.» |
+| 13 | Lumi brinca indignada. | LUMI: ¡Pip! (¡Yo no ronco!) |
+| 14.8–16.4 | Leo tacha la frase y corrige; dibuja un corazón. | LEO: Bueno... «no ronca nada». |
+| 16.4–18.4 | La carta se dobla en avión de papel. | LEO: ¡Listo! ¡Correo aéreo! |
+| 18.4–21 | Leo lo lanza: sube, da un rizo y aterriza en la cabeza de Michi. | ¡TOC! / MICHI: ¿Miau? |
+| 22.2–24 | | LEO: No vuela tan alto... / LUMI: ¡Pip! (¡Yo lo llevo!) |
+| 25.6–29 | Lumi empuja el avión hasta el cielo; la cámara la sigue. | ¡FIUUUU! |
+| 31.2–34.4 | Esperan. Una estrella lejana parpadea tres veces. | LEO: ¿Crees que llegue? / LUMI: ¡Pi-pip! (¡Sí llegó!) |
+| 35.2–37.6 | Un avión dorado baja planeando a las manos de Leo. | LEO: ¡Me contestaron! |
+| 39.2–42.2 | La respuesta: un dibujo de dos estrellas abrazadas. | LEO: «¡Gracias por cuidarla!» / «P.D.: Sí ronca.» |
+| 44 | Lumi se enciende de coraje. | ¡Hmpf! / LUMI: ¡Piiip! (¡No es cierto!) / LEO: ¡Ja, ja, ja! |
+| 47–52.5 | Tarjeta final (siguiente: «El árbol de la azotea»). | |
+
+---
+
+# GUION 15 — «El árbol de la azotea» (52.5 s)
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0.0 | Lumi llega; en la azotea hay un pino en maceta. | LEO: ¡Lumi! ¡Mira mi arbolito! / LUMI: ¿Pip? (¿Un árbol en la azotea?) |
+| 5.8 | | LEO: ¡Es de Navidad! ¡Hay que decorarlo! |
+| 7.4–11.6 | Leo cuelga esferas; Lumi enrolla la guirnalda en espiral. | — |
+| 11.6–12.6 | Las luces se prenden. | LEO: ¡Y ahora... las luces! / ¡CLIC! |
+| 13.2–15.6 | Lumi vuela a la punta. | LEO: Solo falta la estrella de arriba. / LUMI: ¡Pip-pip! (¡Yo soy la estrella!) |
+| 16.8–20.4 | Las hojas le hacen cosquillas y se ríe. | LEO: ¡Perfecto! Ahora, quietecita. / LUMI: ¡Pi-pi-pi! (¡Me hace cosquillas!) |
+| 20.6–23.2 | Lumi se aguanta, tiesa y sudando... | LEO: ¡Quieta, quieta! / tic... tic... |
+| 23.2–25 | ¡PFFF! Suelta la risa, gira como trompo y rebota por las ramas hasta los brazos de Leo. | ¡BING! ¡BONG! |
+| 25.4–27.4 | | LUMI: Pip... (No sé estar quieta...) / LEO: ¡No importa! ¡Entonces baila! |
+| 29–35 | Lumi da vueltas al árbol y las luces la persiguen; Leo aplaude. | LEO: ¡Una estrella que baila! / LUMI: ¡Pip! (¡Esto sí me sale!) |
+| 35.2–37.2 | Michi salta del tanque a la punta y se queda quietísimo. | MICHI: Miau. |
+| 38.4–40.4 | | LEO: ¡Michi sí sabe estar quieto! / LUMI: ¡Pip! (¡Presumido!) |
+| 41.8–43.4 | La punta se dobla despacio y deja a Michi sobre la cabeza de Leo. | criiic... / ¡BOING! |
+| 43.6–45.4 | El árbol rebota; Lumi aterriza en la punta y ahora sí se queda. | LEO: ¡Michi! ¡Yo no soy árbol! / LUMI: ¡Pip! (¡Ahora sí me quedo!) |
+| 47.2–52.5 | Tarjeta final (siguiente: «Los vecinos cantan»). | |
+
+---
+
 # PLAN DE TEMPORADA: 20 EPISODIOS
 La serie cierra en el episodio 20, el **27 de diciembre de 2026**. Las fechas y premisas de abajo son una guía: cada lote puede cambiar los detalles siempre que no repita chistes y que el arco se mantenga.
 

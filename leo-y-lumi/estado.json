@@ -128,11 +128,41 @@
       "revision": "f905b9f1",
       "videoId": null,
       "estado": "borrador"
+    },
+    {
+      "n": 13,
+      "titulo": "Lumi se resfría",
+      "youtube_titulo": "¡Su estrella se resfrió y no puede brillar! | Leo y Lumi #13",
+      "fecha": "2026-12-20",
+      "postId": "6cb48287-f940-4a26-8ae4-5fa29697ae4d",
+      "revision": "61967a81",
+      "videoId": null,
+      "estado": "borrador"
+    },
+    {
+      "n": 14,
+      "titulo": "La carta al cielo",
+      "youtube_titulo": "¡Le escribió una carta a las estrellas! | Leo y Lumi #14",
+      "fecha": "2026-12-21",
+      "postId": "e2d7df96-9027-4602-a196-afe0e5a744fd",
+      "revision": "c5f785d9",
+      "videoId": null,
+      "estado": "borrador"
+    },
+    {
+      "n": 15,
+      "titulo": "El árbol de la azotea",
+      "youtube_titulo": "¡Una estrella que no se queda quieta! | Leo y Lumi #15",
+      "fecha": "2026-12-22",
+      "postId": "fcccaff7-5228-4aba-9e4c-dea3ac4683bb",
+      "revision": "48e6c9d9",
+      "videoId": null,
+      "estado": "borrador"
     }
   ],
   "pagina_entrega": {
     "slug": "9c21f9cb-83ec-420f-84d8-41442922fc06",
     "url": "https://claude.ai/artifact/LHEhQksrZyRe11yaJZDDMF",
-    "version": "1797190235-14d1"
+    "version": "1797449461-52d0"
   }
 }

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leo y Lumi · Ep. 13</title></head>
+<body><script src="engine.js"></script><script>
+// EPISODIO 13 — Lumi se resfría
+const LX=330,LS=1.6,SPOT=[492,GY-66],CAT=[895,GY-330],CATF=[628,GY-4],NURSE=[LX+175,GY-250];
+const BC='#e0607e',BD='#b8405e';
+// manta: estampado de estrellitas
+function blanketFill(){const g=x.createLinearGradient(0,-80,0,40);g.addColorStop(0,'#ef7d98');g.addColorStop(1,BD);return g}
+function starsOn(w,h,seed,cy=0){x.fillStyle='#ffe27a';for(let i=0;i<9;i++){const sx=(hash(seed+i)-.5)*w*.8,sy=cy+(hash(seed+i*7)-.5)*h*.6;x.beginPath();for(let k=0;k<10;k++){const a=-PI/2+k*PI/5,r=k%2?2.4:6;x.lineTo(sx+cos(a)*r,sy+sin(a)*r)}x.fill()}}
+function bundle(px,py,rot){x.save();x.translate(px,py);x.rotate(rot);x.fillStyle=blanketFill();x.strokeStyle=OUT;x.lineWidth=5;
+ for(let i=0;i<3;i++){x.beginPath();x.roundRect(-110+i*4,-30-i*34,220-i*8,40,18);x.fill();x.stroke()}starsOn(200,90,3,-40);x.restore()}
+function lump(px,py,k,t){x.save();x.translate(px,py);const w=125*k,h=118*k,wob=sin(t*7)*6;x.fillStyle=blanketFill();x.strokeStyle=OUT;x.lineWidth=5;
+ x.beginPath();x.moveTo(-w-18,4);x.quadraticCurveTo(-w,-h*.6,-w*.4+wob,-h);x.quadraticCurveTo(wob,-h*1.12,w*.4+wob,-h);x.quadraticCurveTo(w,-h*.6,w+18,4);x.closePath();x.fill();x.stroke();
+ starsOn(w*1.6,h,11,-h*.5);x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=3;x.setLineDash([8,8]);x.beginPath();x.moveTo(-w-10,-4);x.lineTo(w+10,-4);x.stroke();x.setLineDash([]);x.restore()}
+// envoltura de taquito (se dibuja delante de Lumi)
+function wrap2(px,py,t,k=1){x.save();x.translate(px,py);x.fillStyle=blanketFill();x.strokeStyle=OUT;x.lineWidth=5;
+ x.beginPath();x.moveTo(-70,62);x.quadraticCurveTo(-78,8,-50,-6);x.quadraticCurveTo(0,10,52,-8);x.quadraticCurveTo(80,14,72,62);x.closePath();x.fill();x.stroke();
+ x.fillStyle='#ef7d98';x.beginPath();x.moveTo(-50,-6);x.quadraticCurveTo(-8,8,20,40);x.quadraticCurveTo(-30,44,-62,40);x.closePath();x.fill();x.stroke();starsOn(110,50,21,30);x.restore()}
+function pooled(px,py){x.save();x.translate(px,py);x.fillStyle=blanketFill();x.strokeStyle=OUT;x.lineWidth=5;x.beginPath();x.ellipse(0,0,120,26,0,PI,TAU);x.quadraticCurveTo(60,14,0,12);x.quadraticCurveTo(-60,14,-120,0);x.fill();x.stroke();starsOn(200,20,31,-10);x.restore()}
+function drape(px,py,k){x.save();x.translate(px,py);x.fillStyle=blanketFill();x.strokeStyle=OUT;x.lineWidth=5;x.beginPath();x.moveTo(-95,-70*k);x.quadraticCurveTo(0,-125*k,100,-60*k);x.lineTo(118,8);x.lineTo(-110,8);x.closePath();x.fill();x.stroke();starsOn(190,80*k,41,-45*k);x.restore()}
+// gorrito tejido
+function beanie(px,py,s,rot){x.save();x.translate(px,py);x.rotate(rot);x.scale(s,s);x.fillStyle='#4b5bd6';x.strokeStyle=OUT;x.lineWidth=3.5;x.beginPath();x.ellipse(0,0,24,20,0,PI,TAU);x.closePath();x.fill();x.stroke();
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;for(const d of[-12,-4,4,12]){x.beginPath();x.moveTo(d,-1);x.lineTo(d*.7,-17);x.stroke()}
+ x.fillStyle='#fff';x.strokeStyle=OUT;x.lineWidth=3;x.beginPath();x.roundRect(-26,-4,52,9,4);x.fill();x.stroke();oval(0,-24,8,8);x.fill();x.stroke();x.restore()}
+function leoX(t){if(t<11.4)return LX;if(t<15.4)return LX+40*ease(seg(t,11.4,11.9))*(1-ease(seg(t,15,15.4)));if(t<16.8)return LX;
+ if(t<17.8)return lerp(LX,-260,seg(t,16.8,17.8));if(t<19.4)return -260;if(t<20.7)return lerp(-260,LX,eOut(seg(t,19.4,20.7)));return LX}
+function lumiPos(t){const b=sin(t*1.6)*4;
+ if(t<2.3){const k=seg(t,0,2.3);return[lerp(1000,SPOT[0],ease(k))+sin(k*14)*60*(1-k),lerp(480,SPOT[1],k*k)]}
+ if(t<21.35)return[SPOT[0]+(t>=11.8&&t<15?sin(t*48)*3:0),SPOT[1]+b];
+ if(t<24.4)return[lumpX(t),SPOT[1]];
+ if(t<42)return[SPOT[0],SPOT[1]-10*spring(seg(t,24.4,25))+b*.5];
+ if(t<42.6){const k=eOut(seg(t,42,42.6));return[SPOT[0],SPOT[1]-10-150*k]}
+ if(t<44.4)return[SPOT[0],SPOT[1]-160+sin(t*3)*10];
+ if(t<45.6){const k=ease(seg(t,44.4,45.6));return[lerp(SPOT[0],NURSE[0],k),lerp(SPOT[1]-160,NURSE[1],k)-40*sin(PI*k)]}
+ return[NURSE[0],NURSE[1]+sin(t*1.8)*8]}
+const lumpX=t=>SPOT[0]+(t<22?0:sin((t-22)*2.6)*70*(1-seg(t,23.6,24.3)));
+function lumiPw(t){if(t<42)return .36+.1*seg(t,27.8,29.4)+.08*seg(t,31,33)+.06*seg(t,36,41);if(t<44.4)return 1.5;return lerp(1.5,.95,seg(t,44.4,46))}
+function catPos(t){if(t<31)return[CAT,1];if(t<31.9){const k=seg(t,31,31.9);return[[lerp(CAT[0],CATF[0],k),lerp(CAT[1],CATF[1],k)-150*sin(PI*k)],1]}return[CATF,1]}
+const PZ=[[0,'idle'],[2.4,'startle'],[3.4,'idle'],[6.6,'shield'],[9.9,'idle'],[11.6,'kneel'],[15,'idle'],[16.6,'point'],[16.8,'run'],[19.4,'walk'],[20.7,'hold'],[21,'give'],[21.6,'idle'],[24,'kneel'],[25.4,'idle'],[27.4,'give'],[28.6,'idle'],[34.2,'sit'],[40.6,'sleep']];
+const EX=[[0,'happy'],[2.4,'surprised'],[4.6,'worried'],[6.6,'squint'],[9.9,'curious'],[11.8,'surprised'],[13.2,'worried'],[16.6,'determined'],[19.4,'determined'],[21,'happy'],[22,'surprised'],[24,'laugh'],[25.6,'happy'],[29.4,'joy'],[31.8,'happy'],[34.2,'happy'],[36,'neutral'],[38.4,'sleepy'],[40.2,'yawn'],[40.6,'sleepy']];
+const LEX=[[0,'worried'],[2.3,'surprised'],[3,'sad'],[6.4,'sneeze'],[9.2,'surprised'],[10,'sad'],[11.8,'worried'],[14.6,'sad'],[24.4,'surprised'],[25,'happy'],[29.4,'laugh'],[30.4,'happy'],[37,'closed'],[42,'surprised'],[42.6,'laugh'],[43.6,'happy'],[44.4,'determined'],[45,'happy'],[46.6,'closed']];
+
+var EP_={num:13,title:'Lumi se resfría',END:52.5,endAt:47,poster:28.2,next:'«La carta al cielo»',
+ ask:'¡Nos vemos mañana en la azotea!',
+ subY:t=>t>=34&&t<41.6?1760:1545,
+ lines:[[2.4,'LEO','¿Lumi? ¡Estás apagadita!',{d:1.9}],[4.6,'LUMI','Pi... (Me siento rara...)',{d:1.7}],[6.4,'LUMI','¿A... aaa...?',{d:1.4}],[7.8,'LEO','¡Uy! ¡Mis lentes!',{d:1}],
+  [10,'LEO','¿Eso fue todo?',{d:1.6}],[11.8,'LEO','¡Estás helada! ¡Tienes resfriado!',{d:2.6}],[14.6,'LUMI','Pip... (No puedo brillar...)',{d:1.9}],[16.6,'LEO','¡Espérame! ¡Ya vuelvo!',{d:1.4}],
+  [22,'LUMI','¿Pip? (¿Quién apagó la noche?)',{d:1.9}],[24,'LEO','¡Ups! ¡Ja, ja!',{d:1.4}],[25.6,'LEO','¡Listo! Un taquito de estrella.',{d:1.9}],[27.6,'LEO','¡Y un gorrito!',{d:1.6}],
+  [29.4,'LUMI','¡Pip! (¡Calientito!)',{d:1.5}],[32,'LEO','Michi te presta su calorcito.',{d:2.1}],[34.2,'LEO','Y ahora... una canción.',{d:1.7}],
+  [36,'LEO','♪ Duerme ya, lucecita ♪',{d:2.3}],[38.4,'LEO','♪ Mañana vuelves a brillar ♪',{d:2.3}],
+  [42.6,'LUMI','¡Pip-pip! (¡Ya me curé!)',{d:1.7}],[45,'LUMI','Pi-pi-pip... (Ahora te cuido yo.)',{d:2}]],
+ scene(t){
+  const [cx,cy,cz]=keys(t,[[0,600,960,1.15],[2.2,560,1120,1.4],[5.8,520,1150,1.45],[6.4,450,1240,1.85],[10.4,450,1240,1.85],[11,520,1150,1.45],[33.6,520,1150,1.45],[35,520,1060,1.25],[41.4,520,1060,1.25],[42,500,1120,1.4]]);
+  CAM={x:cx,y:cy,z:cz};
+  const lpw=lumiPw(t);drawSky(t,{stars:t>=35&&t<42?.6:.4,moon:1});setCam(CAM);drawCity(t,()=>t>=40.6&&t<42?.12:.28);drawRoof(t,{lights:t>=40.8&&t<42?0:1});
+  const lp=lumiPos(t);
+  // Michi
+  const [cp]=catPos(t),curl=t>=31.9;
+  drawCat(cp[0],cp[1],{s:1.2,face:1,curl},t);catEyes(cp[0],cp[1],{s:1.2,face:1,lx:-1.2,glowA:.8,closed:t>=18&&t<19.4?false:undefined},t);
+  if(curl&&t<47){screenSpace();const s=toScreen(cp[0]+30,cp[1]-70);x.font=`800 30px ${FONT}`;x.fillStyle='rgba(201,184,255,.9)';x.textAlign='center';for(let i=0;i<2;i++){const k=(t*.8+i*.5)%1;x.globalAlpha=1-k;x.fillText('rrr',s[0]+k*30,s[1]-k*40)}x.globalAlpha=1;setCam(CAM)}
+  // Leo
+  const lx=leoX(t),away=t>=16.8&&t<19.4,back=t>=19.4&&t<20.7;let pose=poseTrack(t,PZ,t*(away?11:8),.25);
+  if(back){pose.A=[[3,0],[3,0]];pose.lean=-.05}
+  const face=away?-1:1,tg=t>=34.2?[lp[0],lp[1]]:lp,ldx=tg[0]-lx,ldy=tg[1]-(GY-270),ln=Math.hypot(ldx,ldy);
+  const lo={s:LS,face,expr:pick(t,EX),look:t>=19.4&&t<21?[0,-.6]:[ldx/ln,ldy/ln],mouth:mouthOf('LEO',t),shades:t>=7.6&&t<10.1,closed:t>=40.6,tilt:t>=40.6?-.18:0,wind:.2};
+  drawLeo(lx,GY,pose,lo,t);
+  const pts=leoPts(lx,GY,pose,lo);
+  if(t>=19.4&&t<21)bundle(pts.top[0]+10,pts.top[1]-6,sin(t*9)*.08);
+  // manta volando
+  if(t>=21&&t<21.35){const k=seg(t,21,21.35),px=lerp(pts.hand[0],SPOT[0],k),py=lerp(GY-380,GY,k)-90*sin(PI*k);lump(px,py,.5+.5*k,t)}
+  // Lumi
+  if(t<2.3){const P=[];for(let i=0;i<12;i++){const tt=t-i*.05;if(tt<0)break;P.unshift(lumiPos(tt))}trail(P,1,.35)}
+  if(t>=45.6||(t>=44.4)){}
+  const hidden=t>=21.35&&t<24.4,sneezeK=t>=8.8&&t<9.1?.82:1;
+  const lo2={s:1.25,pow:lpw,glowMul:t<42?.8:1,expr:pick(t,LEX),look:[(lx-lp[0])>0?-1:1,.2],mouth:mouthOf('LUMI',t),sq:t<2.3?1:t<2.6?.8+.2*seg(t,2.3,2.6):sneezeK,rot:t>=11.8&&t<15?sin(t*40)*.04:0};
+  if(hidden){x.save();x.globalCompositeOperation='lighter';glow(lp[0],lp[1]-30,110,[255,200,90],.18+.06*sin(t*20));x.restore();lump(lumpX(t),GY,1,t)}
+  else{
+   if(t>=42&&t<44.4)rays(lp[0],lp[1],lpw,t,.5);
+   drawLumi(lp[0],lp[1],lo2,t);
+   if(t>=27.6){const k=t<28.2?eOut(seg(t,27.6,28.2)):1,bx=lerp(pts.hand[0],lp[0],k),by=lerp(pts.hand[1],lp[1]-50*1.25,k);beanie(bx,by,1.15,-.12+sin(t*1.4)*.04)}
+   if(t>=24.4&&t<42)wrap2(SPOT[0],SPOT[1],t);
+   if(t>=42&&t<44.4)pooled(SPOT[0],GY-2);
+   if(t>=44.4&&t<45.6){const k=ease(seg(t,44.4,45.6));pooled(lerp(SPOT[0],LX+60,k),GY-2-30*sin(PI*k))}}
+  if(t>=45.6)drape(LX+48,GY-6,eOut(seg(t,45.6,46.1)));
+  // chispitas del estornudo y del despertar
+  if(t>=8.8&&t<10.6){for(let i=0;i<3;i++){const k=seg(t,8.8+i*.05,10.6),px=SPOT[0]+40+i*16+k*30,py=SPOT[1]+4+k*k*90;x.fillStyle=`rgba(170,170,190,${1-k})`;oval(px,py,4,4);x.fill()}}
+  if(t>=42&&t<43.2){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const k=seg(t,42,43.2),a=i*TAU/14,r=40+k*200;glow(SPOT[0]+cos(a)*r,SPOT[1]-80+sin(a)*r,14,[255,230,150],1-k)}x.restore()}
+  // Zzz
+  if(t>=40.6&&t<47){screenSpace();const h=toScreen(pts.head[0]+40,pts.head[1]-60);x.font=`900 44px ${FONT}`;x.textAlign='center';for(let i=0;i<3;i++){const k=(t*.6+i/3)%1;x.globalAlpha=(1-k)*.9;x.fillStyle='#9fe7ff';x.fillText('z',h[0]+k*60,h[1]-k*90)}x.globalAlpha=1}
+  if(t>=37.4&&t<42){screenSpace();const h=toScreen(SPOT[0]+40,SPOT[1]-90);x.font=`900 30px ${FONT}`;x.textAlign='center';for(let i=0;i<2;i++){const k=(t*.7+i/2)%1;x.globalAlpha=(1-k)*.8;x.fillStyle='#ffe14a';x.fillText('z',h[0]+k*40,h[1]-k*60)}x.globalAlpha=1}
+  screenSpace();const sp=toScreen(lp[0],lp[1]);
+  const dk=t<42?(t>=36?.45+.2*seg(t,38,41):.45):.25*(1-seg(t,42,42.4))+(t>=45.6?.32:.06);
+  darkness(sp[0],sp[1],(t<42?900:1200)*CAM.z/1.45,dk);
+  const ss=toScreen(SPOT[0],SPOT[1]);
+  fxText('¡pof!',ss[0]+90,ss[1]-110,t,2.3,.8,{size:60,col:'#d8d0e8'});
+  fxText('achís',ss[0]+150,ss[1]-140,t,8.8,1.1,{size:58,col:'#b8b8c8',rot:.06});
+  fxText('brrr',ss[0]+130,ss[1]-150,t,12.6,1.4,{size:56,col:'#9fe7ff'});
+  fxText('snif',ss[0]+120,ss[1]-140,t,18.2,1,{size:52,col:'#d8d0e8'});
+  fxText('¡FLOP!',ss[0],ss[1]-260,t,21.3,.9,{size:92,col:'#ffb0c4'});
+  fxText('¡TIN!',ss[0]+20,ss[1]-330,t,42,.9,{size:96,col:'#ffe14a'});
+ },
+ score(K){const{add,chord,jingle,groove,pads}=K;
+  jingle(0,.04);add(0,2.2,(w,d)=>S.slideDown(w,2.1));add(.6,1.6,w=>S.powerDown(w));add(2.3,.4,w=>S.thud(w));
+  pads(2.4,2.2,[[57,60,64],[53,57,60]],.022);
+  add(6.4,1.6,(w,d)=>S.inhale(w,1.5));add(7.8,.4,w=>S.click(w));add(8.8,.6,w=>S.sneeze(w,.22));add(9.2,1.6,(w,d)=>S.crickets(w,1.5));
+  add(12.4,1.6,(w,d)=>S.chatter(w,1.5));pads(11.8,2.4,[[50,53,57],[52,55,59]],.024);
+  for(let i=0;i<6;i++)add(16.9+i*.16,.1,w=>S.step(w));add(16.8,.6,(w,d)=>S.zip(w,.5));
+  add(18.2,.5,(w,d)=>S.inhale(w,.35));add(18.7,.5,(w,d)=>S.inhale(w,.3));
+  for(let i=0;i<5;i++)add(19.5+i*.24,.1,w=>S.step(w));
+  add(21,.6,(w,d)=>S.whoosh(w,.5,.3));add(21.32,.5,w=>S.fump(w));
+  groove(22,24.4,112,[[57,60,64],[55,59,62]],{drums:false,uke:.045,bass:.08});
+  add(24.4,.4,w=>S.pop(w));add(25.6,1.2,w=>S.tada(w));add(27.6,.6,(w,d)=>S.slideDown(w,.4));add(28.1,.4,w=>S.pop(w));add(28.2,.6,w=>S.sparkle(w,.05));
+  add(29.4,1.4,(w,d)=>S.shimmer(w,d,.03));pads(29.4,2.2,[[60,64,67],[65,69,72]],.026);
+  add(31,.5,w=>S.meow(w,900,.08));add(31,.9,(w,d)=>S.whoosh(w,.8,.2));add(31.9,.3,w=>S.thud(w));add(32,6,(w,d)=>S.purr(w,d));
+  pads(34.2,1.8,[[48,55,60,64]],.022);
+  // canción de cuna
+  const L1=[[0,64],[.4,67],[.8,69],[1.2,67],[1.6,64],[2,62]],L2=[[0,64],[.4,67],[.8,69],[1.2,67],[1.6,65],[1.9,64],[2.2,62],[2.6,60]];
+  L1.forEach(([b,n])=>add(36+b,1.6,w=>I.bell(n+12,w,.05)));L2.forEach(([b,n])=>add(38.4+b,1.6,w=>I.bell(n+12,w,.05)));
+  pads(36,1.2,[[48,52,55],[53,57,60],[48,52,55],[55,59,62],[53,57,60],[48,52,55]],.024);add(35,6,(w,d)=>S.night(w,d));
+  add(40.2,1.4,(w,d)=>S.yawn(w,1.4));add(41.6,1.6,(w,d)=>S.snore(w,1.5));add(43.6,1.6,(w,d)=>S.snore(w,1.5));add(45.6,1.6,(w,d)=>S.snore(w,1.5));
+  add(42,1,w=>S.powerUp(w));add(42,.4,w=>I.bell(84,w,.08));add(42.2,1.2,w=>S.tada(w));add(42.3,1.4,(w,d)=>S.shimmer(w,d,.04));
+  add(44.4,.8,(w,d)=>S.whoosh(w,.7,.2));add(45.6,.5,w=>S.fump(w));
+  [[0,76],[.35,79],[.7,81],[1.05,79],[1.4,76]].forEach(([b,n])=>add(45.2+b,1.4,w=>I.bell(n,w,.04)));add(45.8,.6,w=>S.heart(w));
+  jingle(47.2,.06);pads(47,2,[[48,55,60,64],[53,57,60,65],[55,59,62,67]],.026);
+ }};
+boot(EP_);
+</script></body></html>
