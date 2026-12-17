@@ -107,7 +107,7 @@
       "postId": "7a3b1cab-ec67-4e06-b77a-434822702589",
       "revision": "a94957cb",
       "videoId": null,
-      "estado": "borrador"
+      "estado": "enviado"
     },
     {
       "n": 11,
@@ -117,7 +117,7 @@
       "postId": "479c62ef-0c6e-4b66-9f9f-b8cac613cd08",
       "revision": "088b0001",
       "videoId": null,
-      "estado": "borrador"
+      "estado": "enviado"
     },
     {
       "n": 12,
@@ -127,7 +127,7 @@
       "postId": "041245f2-17ac-4c5e-8605-80b99527c0cd",
       "revision": "f905b9f1",
       "videoId": null,
-      "estado": "borrador"
+      "estado": "enviado"
     },
     {
       "n": 13,
@@ -137,7 +137,7 @@
       "postId": "6cb48287-f940-4a26-8ae4-5fa29697ae4d",
       "revision": "61967a81",
       "videoId": null,
-      "estado": "borrador"
+      "estado": "aprobado"
     },
     {
       "n": 14,
@@ -147,7 +147,7 @@
       "postId": "e2d7df96-9027-4602-a196-afe0e5a744fd",
       "revision": "c5f785d9",
       "videoId": null,
-      "estado": "borrador"
+      "estado": "aprobado"
     },
     {
       "n": 15,
@@ -157,7 +157,7 @@
       "postId": "fcccaff7-5228-4aba-9e4c-dea3ac4683bb",
       "revision": "48e6c9d9",
       "videoId": null,
-      "estado": "borrador"
+      "estado": "aprobado"
     }
   ],
   "pagina_entrega": {
