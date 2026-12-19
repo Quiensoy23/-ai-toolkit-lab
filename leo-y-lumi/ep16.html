@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leo y Lumi · Ep. 16</title></head>
+<body><script src="engine.js"></script><script>
+// EPISODIO 16 — Los vecinos cantan
+const LX=300,LS=1.6,CAT=[895,GY-330],L0=[420,820],COND=[835,880];
+const WIN=(c,r)=>[620+140*c,320+130*r];
+const SOP=[1,1],BAS=[0,2],DOG=[3,1];
+const ORD=[[1,1],[0,2],[3,1],[2,0],[0,0],[3,3],[1,2],[2,3],[0,1],[3,0],[1,3],[2,1],[0,3],[1,0],[3,2],[2,2]];
+// partitura compartida (imagen y sonido)
+const BT=.6,B0=22.2;
+const MEL=[[72,74,76,72],[76,77,79,0],[79,81,79,77],[76,72,74,0],[77,76,74,72],[74,76,79,0]];
+const BAR=[[48,52,55],[45,48,52],[41,45,48],[43,47,50],[41,45,48],[43,47,50]];
+const SOLO=[[.4,72,.5],[1,76,.5],[1.6,79,1.1],[3.2,79,.4],[3.6,77,.4],[4,76,.4],[4.4,74,1]];
+const BASS=[[6.4,48,.45],[7,48,.45],[7.6,43,.9]];
+const SONG=[];MEL.forEach((bar,b)=>bar.forEach((n,k)=>{if(n)SONG.push([B0+(b*4+k)*BT,n,k===2&&!bar[3]?BT*2:BT*.9])}));
+const BARKS=[11,11.5,B0+7*BT,B0+15*BT,B0+23*BT,43.8],MEOWS=[B0+3*BT,B0+11*BT,B0+19*BT];
+const ONS=[...SOLO.map(a=>a[0]),...BASS.map(a=>a[0]),...SONG.map(a=>a[0]),36.6];
+const pulse=t=>{let p=0;for(const o of ONS){const d=t-o;if(d>=0&&d<.6)p=max(p,Math.exp(-d*6))}return p};
+function winLit(i,c,r,t){const is=(a)=>a[0]===c&&a[1]===r;
+ if(t>=14.4&&t<19.4)return hash(i*7+Math.floor(t*6))>.4?1:.15;
+ if(t>=36.6)return 1;
+ if(t>=B0-.2){const bar=clamp(Math.floor((t-B0)/(BT*4)),0,5),k=ORD.findIndex(a=>a[0]===c&&a[1]===r);if(k<3+bar*2.6)return .75+.25*pulse(t);return .12}
+ if(is(SOP)&&t>=.3)return 1;if(is(BAS)&&t>=6.3)return 1;if(is(DOG)&&t>=10.9)return 1;return .12}
+function facade(t){x.fillStyle='#211a4a';x.strokeStyle=OUT;x.lineWidth=6;x.beginPath();x.rect(545,240,590,GY);x.fill();x.stroke();
+ x.fillStyle='#2c2560';x.fillRect(535,226,610,22);x.strokeRect(535,226,610,22);
+ let i=0;for(let c=0;c<4;c++)for(let r=0;r<4;r++,i++){const[wx,wy]=WIN(c,r),L=winLit(i,c,r,t);
+  x.fillStyle=L>.3?rgb(mixc([60,50,90],[255,214,130],L)):'#1a1538';x.fillRect(wx-45,wy-52,90,104);
+  if(L>.3){x.save();x.globalCompositeOperation='lighter';glow(wx,wy,110,[255,200,110],.35*L);x.restore()}
+  const cc=['#e2453c','#4b5bd6','#2a8a5c','#b36bff'][(c+r*3)%4];x.fillStyle=cc;x.globalAlpha=.85;x.beginPath();x.moveTo(wx-45,wy-52);x.quadraticCurveTo(wx-30,wy,wx-45,wy+52);x.lineTo(wx-34,wy+52);x.quadraticCurveTo(wx-22,wy,wx-30,wy-52);x.fill();
+  x.beginPath();x.moveTo(wx+45,wy-52);x.quadraticCurveTo(wx+30,wy,wx+45,wy+52);x.lineTo(wx+34,wy+52);x.quadraticCurveTo(wx+22,wy,wx+30,wy-52);x.fill();x.globalAlpha=1;
+  x.strokeStyle=OUT;x.lineWidth=5;x.strokeRect(wx-45,wy-52,90,104);x.beginPath();x.moveTo(wx,wy-52);x.lineTo(wx,wy+52);x.moveTo(wx-45,wy);x.lineTo(wx+45,wy);x.lineWidth=3;x.stroke();
+  x.fillStyle='#3a3270';x.fillRect(wx-52,wy+52,104,10)}}
+function notes(t){const singing=[];if(t>=.3&&t<6)singing.push(SOP);if(t>=6.3&&t<9)singing.push(BAS);if(t>=B0&&t<36.8)ORD.slice(0,3+clamp(Math.floor((t-B0)/(BT*4)),0,5)*2).forEach(a=>singing.push(a));
+ x.font=`900 40px ${FONT}`;x.textAlign='center';singing.forEach((a,j)=>{const[wx,wy]=WIN(a[0],a[1]);for(let q=0;q<2;q++){const k=((t*.7+q*.5+j*.31)%1);x.globalAlpha=(1-k)*.9;x.fillStyle=['#ffe14a','#9fe7ff','#ff8ad8'][(j+q)%3];x.fillText(q?'♫':'♪',wx+30+sin(k*6+j)*20,wy-40-k*120)}});x.globalAlpha=1}
+function lumiPos(t){const b=sin(t*2.2)*8;
+ if(t<2.2){const k=eOut(seg(t,.6,2.2));return[lerp(-100,L0[0],k),lerp(300,L0[1],k)]}
+ if(t>=14.4&&t<19.4){const k=t-14.4;return[L0[0]+sin(k*5)*60+sin(k*11)*20,L0[1]+cos(k*4)*40]}
+ if(t<19.6)return[L0[0],L0[1]+b];
+ if(t<20.3){const k=ease(seg(t,19.6,20.3));return[lerp(L0[0],COND[0],k),lerp(L0[1],COND[1],k)-60*sin(PI*k)]}
+ if(t<36.6){const bt=max(0,(t-20.4)/BT),k=bt%4,f=bt-Math.floor(bt),P=[[0,40],[-60,0],[60,0],[0,-50]],a=P[Math.floor(k)],c=P[(Math.floor(k)+1)%4],e=ease(f);return[COND[0]+lerp(a[0],c[0],e),COND[1]+lerp(a[1],c[1],e)]}
+ if(t<37.4)return[COND[0],COND[1]-60*eOut(seg(t,36.6,37.4))];
+ return[COND[0],COND[1]-60+b+(t>=42.6&&t<43.4?30*sin(PI*seg(t,42.6,43.4)):0)]}
+const PZ=[[0,'idle'],[2.4,'point'],[3.8,'idle'],[14.4,'scared'],[18.4,'think'],[19.6,'point'],[20.6,'idle'],[36.6,'jump'],[37.3,'idle'],[38,'wave'],[40.4,'point'],[41.6,'idle']];
+const EX=[[0,'surprised'],[2.4,'joy'],[6.4,'surprised'],[8.6,'laugh'],[11,'surprised'],[12.4,'laugh'],[14.4,'squint'],[18.4,'curious'],[19.6,'determined'],[22.2,'happy'],[26,'joy'],[36.6,'laugh'],[40.4,'joy'],[43.8,'surprised'],[44.8,'laugh']];
+const LEX=[[0,'happy'],[1.6,'surprised'],[4.4,'laugh'],[6.4,'surprised'],[8.6,'laugh'],[11,'surprised'],[12,'happy'],[14.4,'dizzy'],[19.6,'determined'],[22.2,'happy'],[26,'closed'],[30,'happy'],[36.6,'laugh'],[42.6,'closed'],[43.8,'surprised'],[44.8,'laugh']];
+
+var EP_={num:16,title:'Los vecinos cantan',END:52.5,endAt:47,poster:33,next:'«Nochebuena en la azotea»',
+ ask:'¡Nos vemos mañana en la azotea!',
+ lines:[[2.4,'LEO','¡La vecina está cantando!',{d:1.8}],[4.4,'LUMI','¡Pip! (¡Brillo con la música!)',{d:1.9}],[8.6,'LEO','¡Y el de abajo hace el bajo!',{d:2}],
+  [12.4,'LEO','¡Ja, ja! ¡El perro desafina!',{d:1.9}],[14.6,'LEO','Ay, no... ¡todos a la vez!',{d:1.8}],[16.6,'LUMI','¡Pi-pi-pi! (¡Me mareo!)',{d:1.7}],
+  [18.4,'LEO','¡Necesitan un director!',{d:1.4}],[19.8,'LUMI','¡Pip! (¡Síganme!)',{d:1.4}],[30,'LEO','¡Ahora sí suena bonito!',{d:2}],
+  [40.6,'LEO','¡Lumi, eres la mejor directora!',{d:1.9}],[42.6,'LUMI','¡Pip! (¡Gracias, gracias!)',{d:1.3}],[44.8,'LEO','¡Ja, ja! ¡Siempre llega tarde!',{d:1.9}]],
+ scene(t){
+  const [cx,cy,cz]=keys(t,[[0,780,520,1.25],[2.2,600,960,1],[14,600,960,1],[14.6,520,880,1.25],[19.2,520,880,1.25],[20.2,620,960,1],[36.4,620,960,1],[37.2,560,960,.95],[40,580,980,1.05]]);
+  const sh=shake(t,36.6,.5,10);CAM={x:cx,y:cy,z:cz,sx:sh[0],sy:sh[1]};
+  drawSky(t,{stars:.45,moon:1,mpos:[300,200]});setCam(CAM);
+  drawCity(t,(tt,wx)=>tt>=36.6?(wx<(tt-36.6)*1400-300?.95:.3):tt>=14.4&&tt<19.4?.3+.3*abs(sin(tt*9+wx)):.3);
+  facade(t);drawRoof(t,{lights:1});
+  const lp=lumiPos(t),pl=pulse(t);
+  // Michi
+  const mw=MEOWS.some(m=>t>=m&&t<m+.4);drawCat(CAT[0],CAT[1],{s:1.2,face:1,paw:mw?.6:0},t);catEyes(CAT[0],CAT[1],{s:1.2,face:1,lx:-1.2,glowA:.8,closed:t<14},t);
+  // Leo
+  let pose=poseTrack(t,PZ,t*6,.25);if(t>=B0&&t<36.6){const ph=(t-B0)/BT*PI;pose.dy-=abs(sin(ph))*10;pose.lean+=sin(ph/2)*.08}
+  const ldx=lp[0]-LX,ldy=lp[1]-(GY-270),ln=Math.hypot(ldx,ldy);
+  const lo={s:LS,expr:pick(t,EX),look:t>=38&&t<40.4?[.6,-.8]:[ldx/ln,ldy/ln],mouth:mouthOf('LEO',t),wind:.15};drawLeo(LX,GY,pose,lo,t);
+  // Lumi
+  const chaos=t>=14.4&&t<19.4,bassK=BASS.some(b=>t>=b[0]&&t<b[0]+.4),dogK=(t>=11&&t<11.9)||(t>=43.8&&t<44.4);
+  const tint=chaos?[[255,90,90],[90,200,255],[150,255,110],[255,120,230]][Math.floor(t*8)%4]:dogK?[150,255,120]:bassK?[255,140,60]:null;
+  if(t>=.6&&t<2.2||t>=19.6&&t<20.3){const P=[];for(let i=0;i<12;i++)P.unshift(lumiPos(t-i*.04));trail(P,1,1)}
+  if(t>=B0&&t<36.6){const P=[];for(let i=0;i<10;i++)P.unshift(lumiPos(t-i*.035));trail(P,.7,.6)}
+  if(t>=36.6&&t<38)rays(lp[0],lp[1],1.6,t,.7);
+  drawLumi(lp[0],lp[1],{s:1.1,pow:1+.55*pl+(t>=36.6&&t<38?.6:0),tint,tintK:.6,expr:pick(t,LEX),look:[.8,-.4],mouth:mouthOf('LUMI',t),rot:chaos?sin(t*9)*.3:dogK?.2:0,sq:1-.08*pl},t);
+  notes(t);
+  screenSpace();const sp=toScreen(lp[0],lp[1]);darkness(sp[0],sp[1],1300*CAM.z,.22);
+  const W=a=>toScreen(...WIN(a[0],a[1]));
+  const bw=(a,ox,oy,txt,t0,t1,o)=>{const p=W(a);bubble(p[0]+ox,p[1]+oy,p[0],p[1]-30,txt,seg(t,t0,t0+.2)*(1-seg(t,t1,t1+.2)),o)};
+  bw(SOP,-60,-150,'♪ La-la-laaa ♪',.4,2.2,{size:42,w:420});bw(BAS,40,-170,'♪ Bum, bum, bum ♪',6.4,8.4,{size:42,w:420});
+  bw(DOG,-120,-150,'¡Guau! ¡Auuu!',11,12.3,{size:42,w:360});
+  bw(SOP,-40,-150,'♪ Luz en la ventana... ♪',B0,26,{size:40,w:480});bw(BAS,60,-170,'♪ ...brilla en Navidad ♪',27,30,{size:40,w:480});
+  bw([0,0],70,-130,'¡Bravo!',38,40.4,{size:42,w:300});bw([3,0],-60,-130,'¡Otra, otra!',38.4,40.4,{size:42,w:320});
+  bw(DOG,-110,-150,'¡Guau!',43.8,44.8,{size:44,w:260});
+  if(chaos){const R=[[0,0],[2,3],[1,1],[2,1]];['♪ Tralalá ♪','♪ Bum ♪','¡Auuu!','♪ Tiri-tí ♪'].forEach((s,i)=>bw(R[i],i===3?-90:(i%2?-1:1)*40,-140,s,14.6+i*.5,19.2,{size:38,w:300}))}
+  const ss=toScreen(COND[0],COND[1]);
+  [20.4,21,21.6].forEach((tt,i)=>fxText(String(i+1),ss[0]+150,ss[1]-150,t,tt,.55,{size:90,col:'#ffe14a'}));
+  fxText('¡TA-DÁN!',540,330,t,36.6,1.3,{size:110,col:'#ffe14a'});
+  MEOWS.forEach(m=>{const cs=toScreen(CAT[0],CAT[1]-120);fxText('¡miau!',cs[0]+110,cs[1]+30,t,m,.5,{size:48,col:'#c9b8ff'})});
+ },
+ score(K){const{add,chord,jingle,groove,pads}=K;
+  const sing=(n,w,d,g)=>{const f=lp(1800);osc('triangle',mf(n),w,d,g,f,.05,.15);osc('sine',mf(n),w,d,g*.6,f,.06,.15,0,8);osc('sine',mf(n)*2,w,d,g*.15,f,.05,.12)};
+  const deep=(n,w,d,g)=>{const f=lp(700);osc('sawtooth',mf(n),w,d,g*.5,f,.03,.12);osc('sine',mf(n),w,d,g,f,.03,.12)};
+  jingle(0,.035);SOLO.forEach(([tt,n,d])=>add(tt,d+.1,w=>sing(n,w,d,.09)));add(.6,1.5,(w,d)=>S.meteor(w,1.4,.04));
+  pads(2.4,2,[[60,64,67],[65,69,72]],.02);add(4.4,.4,w=>S.sparkle(w,.04));
+  BASS.forEach(([tt,n,d])=>add(tt,d+.1,w=>deep(n,w,d,.16)));add(8.6,1.2,w=>S.tada(w));
+  add(11,.5,w=>S.bark(w));add(11.5,.5,w=>S.bark(w));pads(12.4,1.8,[[57,60,64]],.02);
+  // relajo
+  for(let i=0;i<22;i++)add(14.4+i*.22,.3,w=>sing(60+((i*7)%13),w,.25,.05));for(let i=0;i<9;i++)add(14.6+i*.55,.5,w=>deep(41+((i*5)%9),w,.45,.1));
+  [15.2,16.4,17.3,18.6].forEach(tt=>add(tt,.5,w=>S.bark(w)));add(14.4,5,(w,d)=>S.chatter(w,d));add(16.6,1.4,(w,d)=>S.slideDown(w,1.3));
+  pads(18.4,1.4,[[55,59,62]],.022);[20.4,21,21.6].forEach((tt,i)=>{add(tt,.2,w=>S.tick(w,1));add(tt,1,w=>I.bell(72+i*4,w,.05))});
+  // canción
+  SONG.forEach(([tt,n,d])=>{add(tt,d+.1,w=>sing(n,w,d,.085));add(tt,1.2,w=>I.bell(n+12,w,.02))});
+  BAR.forEach((ch,b)=>{const t0=B0+b*4*BT;chord(t0,4*BT+.2,ch.map(n=>n+12),.022);add(t0,BT*.9,w=>deep(ch[0]-12,w,BT*.8,.13));add(t0+2*BT,BT*.9,w=>deep(ch[0]-12,w,BT*.8,.11))});
+  groove(B0,36.6,100,BAR,{kick:.26,clap:.08,hat:.05,uke:.04,bass:.07});
+  BARKS.slice(2,5).forEach(tt=>add(tt,.5,w=>S.bark(w)));MEOWS.forEach(tt=>add(tt,.6,w=>S.meow(w,880,.11)));
+  chord(36.6,2.4,[48,60,64,67,72],.04);add(36.6,2.2,w=>sing(76,w,2,.09));add(36.6,2.2,w=>sing(72,w,2,.07));add(36.6,1.4,w=>S.tada(w));add(36.7,2,(w,d)=>S.shimmer(w,d,.05));
+  for(let i=0;i<40;i++)add(37.8+hash(i)*2.4,.2,w=>I.clap(w,.12));
+  pads(40.6,1.9,[[60,64,67,72],[65,69,72,77]],.026);add(42.6,.5,w=>S.pop(w));add(43.8,.5,w=>S.bark(w));add(44.8,1.2,w=>S.boing(w));
+  jingle(47.2,.06);pads(47,2,[[48,55,60,64],[53,57,60,65],[55,59,62,67]],.026);
+ }};
+boot(EP_);
+</script></body></html>

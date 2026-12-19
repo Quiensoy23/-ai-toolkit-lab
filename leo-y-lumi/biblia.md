@@ -359,6 +359,49 @@ Personaje nuevo: **Zum**, primo cometa de Lumi (azul, con cola; voz aguda «¡Fi
 
 ---
 
+# GUION 16 — «Los vecinos cantan» (52.5 s)
+
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0–2.2 | Edificio de enfrente de noche. Se enciende una ventana: la vecina canta. Lumi llega volando. | Vecina (globo): ♪ La-la-laaa ♪ |
+| 2.4–6.2 | Lumi brilla con cada nota. | LEO: ¡La vecina está cantando! · LUMI: ¡Pip! (¡Brillo con la música!) |
+| 6.4–10.6 | Se enciende otra ventana: el vecino de abajo hace el bajo. Lumi se pone naranja con cada «bum». | Vecino (globo): ♪ Bum, bum, bum ♪ · LEO: ¡Y el de abajo hace el bajo! |
+| 11–13.6 | Un perro aúlla desde otra ventana. Lumi se pone verde. | Perro (globo): ¡Guau! ¡Auuu! · LEO: ¡Ja, ja! ¡El perro desafina! |
+| 14.4–19.4 | Relajo: todas las ventanas cantan a la vez, cada una por su lado. Lumi da vueltas cambiando de color. | LEO: Ay, no… ¡todos a la vez! · LUMI: ¡Pi-pi-pi! (¡Me mareo!) · LEO: ¡Necesitan un director! |
+| 19.6–22.2 | Lumi vuela al frente del edificio como directora y cuenta 1, 2, 3. | LUMI: ¡Pip! (¡Síganme!) |
+| 22.2–36.6 | Canción navideña original. Con cada compás se encienden más ventanas al ritmo; Lumi dirige y Leo baila. Michi maúlla a tiempo. | Vecinos (globos): ♪ Luz en la ventana… brilla en Navidad ♪ · LEO: ¡Ahora sí suena bonito! |
+| 36.6–40.4 | Gran final: todo el edificio y la ciudad se iluminan. «¡TA-DÁN!». Aplausos. | Vecinos: ¡Bravo! ¡Otra, otra! · LEO: ¡Lumi, eres la mejor directora! · LUMI: ¡Pip! (¡Gracias, gracias!) |
+| 43.8–47 | Remate: el perro canta su nota… tarde. | Perro: ¡Guau! · LEO: ¡Ja, ja! ¡Siempre llega tarde! |
+| 47–52.5 | Tarjeta final. Mañana: «Nochebuena en la azotea». | |
+
+# GUION 17 — «Nochebuena en la azotea» (52.5 s)
+
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0–6.2 | Nieva sobre la azotea. Leo trae un regalo rojo con moño. | LEO: ¡Feliz Nochebuena, Lumi! · LUMI: ¡Pip! (¡Feliz Nochebuena!) |
+| 6.4–15.4 | Ninguno quiere abrir primero. Michi se harta y maúlla. | LEO: ¡Te tengo un regalo! Ábrelo tú primero. · LUMI: ¡Pi-pip! (¡No, el tuyo primero!) · LEO: ¡No, tú! · LUMI: ¡Pip! (¡No, tú!) · MICHI: ¡Miau! · LEO: Ya, ya… ¡ábrelo tú! |
+| 15.4–19 | Leo deja la caja en el suelo; Lumi jala el listón con todas sus fuerzas. ¡POP! Sale un frasco con camita. | |
+| 19.2–26 | Lumi se mete al frasco y lo convierte en farolito. | LUMI: ¿Pip? (¿Un frasco?) · LEO: Con camita. Para cuando estés cansada. · LUMI: ¡Piii! (¡Es mi casita!) |
+| 26.2–31 | Lumi sale y vuela hasta el cielo; una estrellita le entrega una chispa y Lumi la baja. | LUMI: ¡Pip! (¡Espera aquí!) · LEO: ¿Una estrellita? |
+| 31–38.4 | La chispa se posa en la mano de Leo y le ilumina la cara. | LUMI: ¡Pip! (Una chispa que nunca se apaga.) · LEO: ¿Nunca, nunca? · LUMI: ¡Pip! (Como nuestra amistad.) |
+| 38.6–42.4 | Lumi le da un abrazo en la mejilla. Dan las doce: campanas y la ciudad se ilumina. «¡Feliz Navidad!». | LEO: ¡Es el mejor regalo del mundo! · LEO: ¡Ya es Navidad! |
+| 42.6–47 | Michi mira los regalos, baja del tinaco y se va decidido. | LEO: ¿Michi? ¿A dónde vas? |
+| 47–52.5 | Tarjeta final. Mañana: «El regalo de Michi». | |
+
+# GUION 18 — «El regalo de Michi» (52.5 s)
+
+| Tiempo | Acción | Diálogo |
+|---|---|---|
+| 0–6 | Azotea, noche de Navidad. Michi regresa con un calcetín en el hocico y lo deja a los pies de Leo. | LEO: ¿Dónde se metió Michi? · LUMI: ¡Pip! (¡Ahí viene!) |
+| 6.6–15.8 | Leo y Lumi miran el calcetín. Leo se lo pone de gorro para que Michi esté contento. | LEO: ¿Un calcetín? ¿Para mí? · LUMI: ¿Pip? (¿Está… mojado?) · LEO: ¡Shhh! Es su regalo. · LEO: ¡Me encanta, Michi! ¡Mira! |
+| 16.2–23.6 | Segundo viaje: Michi trae una hoja seca para Lumi. Lumi la usa como sombrilla. | LEO: ¡Volvió con otra cosa! · LUMI: ¡Pip! (¡Una hoja!) · LUMI: ¡Pi-pip! (¡La mejor hoja del mundo!) |
+| 24.2–27.6 | Tercer viaje: Michi arrastra un listón largo y salta dentro de la caja de regalo vacía. Aparece con un moño en la cabeza. | LEO: ¿Un listón? ¿Para quién? · MICHI: ¡Miau! |
+| 28.6–33 | Lo entienden: el regalo es Michi. | LEO: ¡Ay, Michi! ¡El regalo eres tú! · LUMI: ¡Piii! (¡El mejor regalo de todos!) |
+| 33.4–38.6 | Leo se arrodilla y Lumi se acurruca junto a Michi. Michi ronronea; salen corazones. | LEO: Gracias, Michi. Te queremos. |
+| 38.6–42.6 | Remate: Michi salta a la cabeza de Leo, le quita el calcetín y se lo lleva al tinaco. | LEO: ¡Oye! ¿No era mi regalo? · LUMI: ¡Pip, pip! (¡Ja, ja, ja!) |
+| 42.6–47 | Michi se acurruca sobre el calcetín como camita. | MICHI: ¡miau! · LEO: ¡Feliz Navidad, Michi! |
+| 47–52.5 | Tarjeta final. Mañana: «Lumi está creciendo». | |
+
 # PLAN DE TEMPORADA: 20 EPISODIOS
 La serie cierra en el episodio 20, el **27 de diciembre de 2026**. Las fechas y premisas de abajo son una guía: cada lote puede cambiar los detalles siempre que no repita chistes y que el arco se mantenga.
 
